@@ -8,7 +8,8 @@ OS_BACKENDS = ["posix", "windows"]
 
 
 def gen_tests(template_path, output_path, platform):
-    pattern = re.compile(r"TEST\s*\(\s*(\w+)\s*\)")
+    # TEST or LONG_TEST. \b keeps TEST from matching inside LONG_TEST
+    pattern = re.compile(r"\b(LONG_)?TEST\s*\(\s*(\w+)\s*\)")
 
     skip = [Path("../libs/c/common/os") / b for b in OS_BACKENDS if b != platform]
 
@@ -37,24 +38,26 @@ def gen_tests(template_path, output_path, platform):
                 continue
             for m in pattern.finditer(content):
                 line = content.count("\n", 0, m.start()) + 1
-                tests.append((m.group(1), path, line))
+                tests.append((m.group(2), m.group(1) is not None, path, line))
 
     template = Path(template_path).read_text()
 
     calls = ""
-    for name, filepath, line in tests:
+    for name, is_long, filepath, line in tests:
         calls += f"""\
 
-  if (!filter || strstr("{name}", filter))
+  if ({"all" if is_long else "1"} && (!filter || strstr("{name}", filter)))
   {{
     extern void __test__{name}(void);
     i_log_info("========================= TEST CASE: %s\\n", "{name}");
     int prev = test_ret;
     test_ret = 0;
+    u64 start_ns = timer.table->timer_now_ns (timer.self);
     __test__{name}();
+    u64 test_ms = (timer.table->timer_now_ns (timer.self) - start_ns) / 1000000ULL;
     if (!test_ret)
     {{
-      i_log_passed("%s\\n", "{name}");
+      i_log_passed("%s (%" PRIu64 " ms)\\n", "{name}", test_ms);
       test_ret = prev;
     }}
     else

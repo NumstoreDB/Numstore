@@ -82,7 +82,7 @@ simple_pager_ops (void *_ctx)
   return NULL;
 }
 
-TEST (pgr_new_get_concurrency)
+LONG_TEST (pgr_new_get_concurrency)
 {
   struct pgr_fixture pf;
   pgr_fixture_create (&pf, &ctx->e);

@@ -131,7 +131,7 @@ producer_thread (void *_args)
 }
 
 // TODO - this test fails because pgr_new is not safe on error
-TEST (pgr_checkpoint)
+LONG_TEST (pgr_checkpoint)
 {
   TEST_CASE ("smoke test")
   {

@@ -23,7 +23,7 @@
 #endif
 
 #ifndef NDEBUG
-TEST (0013_rollback_delete_past_buffer_pool)
+LONG_TEST (0013_rollback_delete_past_buffer_pool)
 {
   // One variable is two pages (the variable page and one data page), so
   // this database is bigger than the buffer pool (MEMORY_PAGE_LEN = 4096)

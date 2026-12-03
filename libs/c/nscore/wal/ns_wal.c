@@ -2435,7 +2435,7 @@ wal_mt_match (struct wal_rec_hdr_read *rec, lsn l, void *vctx, error *e)
   return SUCCESS;
 }
 
-TEST (wal_multi_threaded)
+LONG_TEST (wal_multi_threaded)
 {
   const u32   N  = 500;
 

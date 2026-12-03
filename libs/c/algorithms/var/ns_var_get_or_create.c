@@ -80,7 +80,7 @@ failed:
 }
 
 #ifndef NDEBUG
-TEST (ns_var_get_or_create)
+LONG_TEST (ns_var_get_or_create)
 {
   TEST_CASE ("check types is correct")
   {

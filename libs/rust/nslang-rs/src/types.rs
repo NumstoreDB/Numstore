@@ -1,6 +1,12 @@
+pub mod error;
+mod fields;
+pub mod prim;
 pub mod query;
+pub mod sarray;
+pub mod strct;
 pub mod sub_type;
 pub mod type_accessor;
 pub mod type_ref;
 pub mod types;
+pub mod union;
 pub mod user_stride;

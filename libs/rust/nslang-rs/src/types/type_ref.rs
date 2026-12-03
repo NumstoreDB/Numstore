@@ -24,16 +24,14 @@ impl<'src> TypeRef<'src> {
             TypeRef::Take(take) => take.ta.subtype(reftype),
 
             TypeRef::Struct(s) => {
-                let types = s
-                    .types
+                let fields = s
+                    .keys
                     .iter()
-                    .map(|t| t.construct(reftype))
+                    .zip(s.types.iter())
+                    .map(|(k, t)| Ok((*k, t.construct(reftype)?)))
                     .collect::<Result<Box<[_]>>>()?;
 
-                Ok(Type::Struct(Struct {
-                    keys: s.keys.clone(),
-                    types,
-                }))
+                Ok(Type::Struct(Struct { fields }))
             }
         }
     }

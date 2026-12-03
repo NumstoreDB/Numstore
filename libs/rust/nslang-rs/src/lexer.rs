@@ -20,6 +20,7 @@ pub fn lex(src: &str) -> Result<Vec<Token<'_>>> {
     Ok(tokens)
 }
 
+/// A lexer has a single lifetime
 struct Lexer<'src> {
     src: &'src str,
     start: usize,

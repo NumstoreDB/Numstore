@@ -22,7 +22,7 @@
 
 #ifndef NDEBUG
 
-TEST (0004_crash_after_churn_diverges)
+LONG_TEST (0004_crash_after_churn_diverges)
 {
   // Phaes 1 - churn - these operations are safe
   u8 churn[NSS_AT_LEN]                          = {0};

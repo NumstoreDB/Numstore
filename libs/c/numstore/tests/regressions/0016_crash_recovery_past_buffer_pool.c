@@ -20,7 +20,7 @@
 #endif
 
 #ifndef NDEBUG
-TEST (0016_crash_recovery_past_buffer_pool)
+LONG_TEST (0016_crash_recovery_past_buffer_pool)
 {
   // About twice the buffer pool
   enum

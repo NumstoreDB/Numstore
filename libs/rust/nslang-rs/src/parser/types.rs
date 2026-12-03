@@ -14,7 +14,7 @@ use crate::error::Result;
 use crate::tokens::{Keyword, TokenKind};
 use crate::types::types::{SArray, Struct, Type, Union};
 
-type Fields<'src> = (Box<[&'src str]>, Box<[Type<'src>]>);
+type Fields<'src> = Box<[(&'src str, Type<'src>)]>;
 
 impl<'src> Parser<'src> {
     /// type ::= struct_type | union_type | sarray_type | primitive_type
@@ -22,14 +22,14 @@ impl<'src> Parser<'src> {
         match self.peek_kind() {
             // struct ...
             TokenKind::Keyword(Keyword::Struct) => {
-                let (keys, types) = self.parse_fields(TokenKind::Keyword(Keyword::Struct))?;
-                Ok(Type::Struct(Struct { keys, types }))
+                let fields = self.parse_fields(TokenKind::Keyword(Keyword::Struct))?;
+                Ok(Type::Struct(Struct { fields }))
             }
 
             // union ...
             TokenKind::Keyword(Keyword::Union) => {
-                let (keys, types) = self.parse_fields(TokenKind::Keyword(Keyword::Union))?;
-                Ok(Type::Union(Union { keys, types }))
+                let fields = self.parse_fields(TokenKind::Keyword(Keyword::Union))?;
+                Ok(Type::Union(Union { fields }))
             }
 
             // [ ...
@@ -85,20 +85,18 @@ impl<'src> Parser<'src> {
         // {
         self.expect(TokenKind::LBrace)?;
 
-        let mut keys = Vec::new();
-        let mut types = Vec::new();
+        let mut fields: Vec<(&'src str, Type<'src>)> = Vec::new();
 
         loop {
             // foo TYPE
             let (key, t) = self.parse_field()?;
 
             // Ensure no duplicate keys
-            if keys.contains(&key) {
+            if fields.iter().any(|(k, _)| *k == key) {
                 return Err(self.error(format!("Duplicate field name '{key}'")));
             }
 
-            keys.push(key);
-            types.push(t);
+            fields.push((key, t));
 
             // foo TYPE }
             if self.peek_kind() != TokenKind::Comma {
@@ -112,7 +110,7 @@ impl<'src> Parser<'src> {
         // foo TYPE }
         self.expect(TokenKind::RBrace)?;
 
-        Ok((keys.into_boxed_slice(), types.into_boxed_slice()))
+        Ok(fields.into_boxed_slice())
     }
 
     /// field ::= IDENT type

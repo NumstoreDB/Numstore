@@ -44,23 +44,93 @@ impl<'src> Token<'src> {
     }
 }
 
-word_enum! {
-    Keyword {
-        Create => "create",
-        Delete => "delete",
-        Get    => "get",
-        Insert => "insert",
-        Read   => "read",
-        Write  => "write",
-        Remove => "remove",
-        Struct => "struct",
-        Union  => "union",
-        If     => "if",
-        Exists => "exists",
-        Exit   => "exit",
-        Help   => "help",
-        True   => "true",
-        False  => "false",
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Keyword {
+    Create,
+    Delete,
+    Get,
+    Insert,
+    Read,
+    Write,
+    Remove,
+    Struct,
+    Union,
+    If,
+    Exists,
+    Exit,
+    Help,
+    True,
+    False,
+}
+
+impl Keyword {
+    pub const ALL: &'static [Keyword] = &[
+        Keyword::Create,
+        Keyword::Delete,
+        Keyword::Get,
+        Keyword::Insert,
+        Keyword::Read,
+        Keyword::Write,
+        Keyword::Remove,
+        Keyword::Struct,
+        Keyword::Union,
+        Keyword::If,
+        Keyword::Exists,
+        Keyword::Exit,
+        Keyword::Help,
+        Keyword::True,
+        Keyword::False,
+    ];
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Keyword::Create => "create",
+            Keyword::Delete => "delete",
+            Keyword::Get => "get",
+            Keyword::Insert => "insert",
+            Keyword::Read => "read",
+            Keyword::Write => "write",
+            Keyword::Remove => "remove",
+            Keyword::Struct => "struct",
+            Keyword::Union => "union",
+            Keyword::If => "if",
+            Keyword::Exists => "exists",
+            Keyword::Exit => "exit",
+            Keyword::Help => "help",
+            Keyword::True => "true",
+            Keyword::False => "false",
+        }
+    }
+}
+
+impl fmt::Display for Keyword {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl FromStr for Keyword {
+    type Err = ();
+
+    fn from_str(s: &str) -> Result<Self, ()> {
+        match s {
+            "create" => Ok(Keyword::Create),
+            "delete" => Ok(Keyword::Delete),
+            "get" => Ok(Keyword::Get),
+            "insert" => Ok(Keyword::Insert),
+            "read" => Ok(Keyword::Read),
+            "write" => Ok(Keyword::Write),
+            "remove" => Ok(Keyword::Remove),
+            "struct" => Ok(Keyword::Struct),
+            "union" => Ok(Keyword::Union),
+            "if" => Ok(Keyword::If),
+            "exists" => Ok(Keyword::Exists),
+            "exit" => Ok(Keyword::Exit),
+            "help" => Ok(Keyword::Help),
+            "true" => Ok(Keyword::True),
+            "false" => Ok(Keyword::False),
+            _ => Err(()),
+        }
     }
 }
 

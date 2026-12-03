@@ -96,6 +96,10 @@ void test_ctx_free (struct test_ctx *ctx);
     TEST_WRAPPER (name)   \
     TEST_BODY_IMPL (name)
 
+// A test that takes about a second or more. gen_tests.py marks it long, and
+// unit_tests runs it only with --all
+#  define LONG_TEST(name) TEST (name)
+
 #  define TEST_CASE(fmt, ...)                                                                \
     for (int _tc_once = (i_log_test_case (fmt "\n", ##__VA_ARGS__), 1), _tc_prev = test_ret; \
          _tc_once;                                                                           \
