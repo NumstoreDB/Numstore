@@ -179,7 +179,7 @@ pgr_upgrade (page_h *_pg, struct txn *tx, int flags, struct pager *p, error *e)
 
 #ifndef NDEBUG
 
-TEST (pager_fill_ht)
+LONG_TEST (pager_fill_ht)
 {
   struct pgr_fixture f;
   pgr_fixture_create (&f, &ctx->e);

@@ -945,7 +945,7 @@ do_rebalance_on_2_layer_tree (
   return (spgno)rebalance.root;
 }
 
-TEST (ns_rebalance_apply_to_pivot_splits_2_layer_tree)
+LONG_TEST (ns_rebalance_apply_to_pivot_splits_2_layer_tree)
 {
   struct pgr_fixture f;
   pgr_fixture_create (&f, &ctx->e);

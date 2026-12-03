@@ -28,20 +28,20 @@ impl<'src> TypeAccessor<'src> {
             TypeAccessor::Take => Ok(reftype.clone()),
 
             TypeAccessor::Select { key, sub } => {
-                let (keys, types) = match reftype {
-                    Type::Struct(s) => (&s.keys, &s.types),
-                    Type::Union(u) => (&u.keys, &u.types),
+                let fields = match reftype {
+                    Type::Struct(s) => &s.fields,
+                    Type::Union(u) => &u.fields,
                     _ => {
                         return Err(ta_error(format!(
                             "Cannot select '{key}' from a non struct/union type"
                         )));
                     }
                 };
-                let i = keys
+                let (_, t) = fields
                     .iter()
-                    .position(|k| k == key)
+                    .find(|(k, _)| k == key)
                     .ok_or_else(|| ta_error(format!("No field named '{key}'")))?;
-                sub.subtype(&types[i])
+                sub.subtype(t)
             }
 
             TypeAccessor::Range { strides, sub } => {

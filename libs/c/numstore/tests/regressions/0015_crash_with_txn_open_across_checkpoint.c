@@ -51,7 +51,7 @@
 //    pgr_crash sets PGR_CRASHING, then releases the locks, then stops the
 //    task. The checkpoint looks at the flag once it has the lock and gives
 //    the lock straight back without doing anything
-TEST (0015_crash_with_txn_open_across_checkpoint)
+LONG_TEST (0015_crash_with_txn_open_across_checkpoint)
 {
   test_assert_int_equal (ns_cleanup ("test"), 0);
   nsdb_t *db = ns_open ("test");

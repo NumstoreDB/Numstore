@@ -1,3 +1,5 @@
+use common_rs::stdtypes::{b_size, sb_size};
+
 use crate::types::types::Type;
 use crate::types::user_stride::UserStride;
 
@@ -13,8 +15,8 @@ pub enum Query<'src> {
     },
     Insert {
         name: &'src str,
-        ofst: i64,
-        len: u64,
+        ofst: sb_size,
+        len: b_size,
     },
     Remove {
         name: &'src str,

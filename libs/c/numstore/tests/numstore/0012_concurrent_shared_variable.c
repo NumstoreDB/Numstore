@@ -277,7 +277,7 @@ sh_run (struct test_ctx *ctx, const bool crash)
   test_assert_int_equal (ns_close (db), 0);
 }
 
-TEST (ns_concurrent_shared_variable)
+LONG_TEST (ns_concurrent_shared_variable)
 {
   TEST_CASE ("Writers and readers on one variable never see half a transaction")
   {

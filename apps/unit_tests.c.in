@@ -14,6 +14,7 @@
 
 // clang-format off
 // AUTO GENERATED - DO NOT MODIFY
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,9 +27,17 @@
 int
 main (int argc, char **argv)
 {
+  // --all also runs the LONG_TESTs
+  const char *prog = argv[0];
+  int         all  = argc > 1 && strcmp (argv[1], "--all") == 0;
+  if (all)
+  {
+    argc--;
+    argv++;
+  }
   if (!(argc == 2 || argc == 3))
   {
-    fprintf (stderr, "Usage: %s seed [FILTER]\n", argv[0]);
+    fprintf (stderr, "Usage: %s [--all] seed [FILTER]\n", prog);
     return EXIT_FAILURE;
   }
   // Unbuffered: a crash or abort must not swallow the tail of the log, and

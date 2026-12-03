@@ -1171,7 +1171,7 @@ nss_t_worker_run (void *arg)
 // Several simulations, one per thread, on one database. Each works on
 // variables of its own and checks them against its own model, so this holds
 // under the global database lock and under hierarchical locks alike
-TEST (ns_simul_shared_db)
+LONG_TEST (ns_simul_shared_db)
 {
   struct ns_simulation_params params = {
       .seed              = 1234,

@@ -135,6 +135,9 @@ dependencies = [
 [[package]]
 name = "nslang-rs"
 version = "0.1.0"
+dependencies = [
+ "common-rs",
+]
 
 [[package]]
 name = "numstore-rs"

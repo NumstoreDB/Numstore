@@ -65,7 +65,12 @@ jobs:
           make --version | head -1
 
       - name: Debug build and unit tests
-        run: make test-unit
+        run: |
+          make debug
+          exe=build/debug/bin/unit_tests; [ -f "$exe.exe" ] && exe="$exe.exe"
+          seed=$(od -An -N4 -tu4 /dev/urandom | tr -dc 0-9)
+          echo "seed: $seed"
+          "$exe" --all "$seed"
 
       - name: Rust tests
         run: cargo test -p numstore-rs

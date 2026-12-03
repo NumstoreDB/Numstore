@@ -103,3 +103,14 @@ impl<'src> Parser<'src> {
         Error::Parse(ParserError::new(message, &self.toks, self.pos))
     }
 }
+
+/// Lex and parse a whole string as a type. Test helper, like the C
+/// `compile_type_alloc`. Panics on any error.
+#[cfg(test)]
+pub(crate) fn compile_type(src: &str) -> crate::types::types::Type<'_> {
+    let toks = crate::lexer::lex(src).expect("lex");
+    let mut p = Parser::new(toks);
+    let t = p.parse_type().expect("parse");
+    assert_eq!(p.peek_kind(), TokenKind::Eof, "trailing tokens in {src}");
+    t
+}

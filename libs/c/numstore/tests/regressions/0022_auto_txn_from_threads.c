@@ -127,7 +127,7 @@ at_worker_run (void *arg)
   return NULL;
 }
 
-TEST (0022_auto_txn_from_threads)
+LONG_TEST (0022_auto_txn_from_threads)
 {
   test_assert_int_equal (ns_cleanup ("test"), 0);
   nsdb_t *db = ns_open ("test");
