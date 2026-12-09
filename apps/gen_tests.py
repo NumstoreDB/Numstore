@@ -11,11 +11,11 @@ def gen_tests(template_path, output_path, platform):
     # TEST or LONG_TEST. \b keeps TEST from matching inside LONG_TEST
     pattern = re.compile(r"\b(LONG_)?TEST\s*\(\s*(\w+)\s*\)")
 
-    skip = [Path("../libs/c/common/os") / b for b in OS_BACKENDS if b != platform]
+    skip = [Path("../libs/c/core/os") / b for b in OS_BACKENDS if b != platform]
 
     tests = []
     for root in [
-        "../libs/c/common",
+        "../libs/c/core",
         "../libs/c/page",
         "../libs/c/nslang",
         "../libs/c/disk_pager",

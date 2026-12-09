@@ -4,7 +4,7 @@ use std::str::FromStr;
 use crate::serializable::{Deserializer, Error as SError, Serializable, Serializer};
 use crate::types::error::{Error as TError, Result};
 use crate::types::types::{NSType, Type};
-use common_rs::stdtypes::t_size;
+use core_rs::stdtypes::t_size;
 
 /// Primitive element types. The number in each name is its size in bits.
 ///
@@ -204,7 +204,7 @@ pub const CU128: Type<'static> = Type::Prim(Prim::CU128);
 #[cfg(test)]
 mod tests {
     use super::*;
-    use common_rs::error::ErrorCode;
+    use core_rs::error::ErrorCode;
 
     #[test]
     fn codes_match_c() {

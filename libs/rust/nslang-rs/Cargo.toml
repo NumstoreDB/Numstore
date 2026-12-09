@@ -9,4 +9,4 @@ name = "nslang_rs"
 crate-type = ["staticlib", "rlib"]
 
 [dependencies]
-common-rs = { path = "../common-rs" }
+core-rs = { path = "../core-rs" }

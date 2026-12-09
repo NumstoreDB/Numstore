@@ -1,5 +1,5 @@
 list(
-    APPEND NS_COMMON_SRCS
+    APPEND NS_CORE_SRCS
     ${CMAKE_CURRENT_SOURCE_DIR}/ns_arena_alloc.c
     ${CMAKE_CURRENT_SOURCE_DIR}/ns_byte_accessor.c
     ${CMAKE_CURRENT_SOURCE_DIR}/ns_cbuffer.c
@@ -29,14 +29,14 @@ list(
 
 add_subdirectory(os)
 
-ns_add_library(ns_common ${NS_COMMON_SRCS})
+ns_add_library(numstore_core ${NS_CORE_SRCS})
 
 # Prefer using -pthread instead of -lpthread
 set(THREADS_PREFER_PTHREAD_FLAG ON)
 find_package(Threads REQUIRED)
-target_link_libraries(ns_common PUBLIC Threads::Threads)
+target_link_libraries(numstore_core PUBLIC Threads::Threads)
 
 # long double / complex helpers are in libm on glibc.
 if(UNIX AND NOT APPLE)
-    target_link_libraries(ns_common PUBLIC m)
+    target_link_libraries(numstore_core PUBLIC m)
 endif()

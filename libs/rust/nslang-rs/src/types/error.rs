@@ -1,6 +1,6 @@
 use std::fmt;
 
-use common_rs::error::ErrorCode;
+use core_rs::error::ErrorCode;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Error {

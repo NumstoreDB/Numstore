@@ -6,4 +6,4 @@ Name: numstore
 Description: An ACID database for arrays
 Version: @PROJECT_VERSION@
 Cflags: -I${includedir}
-Libs: -L${libdir} -lns_numstore -lns_nsdb -lns_algorithms -lns_nscore -lns_disk_wal -lns_disk_pager -lns_types -lns_page -lns_common @NS_PC_SYSTEM_LIBS@
+Libs: -L${libdir} -lnumstore -lnumstore_nsdb -lnumstore_algorithms -lnumstore_nscore -lnumstore_disk_wal -lnumstore_disk_pager -lnumstore_nslang -lnumstore_page -lnumstore_core @NS_PC_SYSTEM_LIBS@

@@ -1,7 +1,7 @@
 use crate::serializable::Error::UnexpectedEnd;
 use crate::types::error::Error as TError;
-use common_rs::error::ErrorCode;
 use core::fmt;
+use core_rs::error::ErrorCode;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Error {

@@ -1,18 +1,41 @@
-find_package(JNI REQUIRED)
+find_package(Java COMPONENTS Development QUIET)
+find_package(JNI QUIET)
 
-# javac -h writes com_numstore_Native.h. gradle (libs/java) passes its folder;
-# the default is where gradle's compileJava puts it
-set(NUMSTORE_JNI_HEADER_DIR
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../../build/generated/jni"
-    CACHE PATH
-    "Folder that holds the javac generated com_numstore_Native.h"
+if(NOT Java_JAVAC_EXECUTABLE OR NOT JAVA_INCLUDE_PATH OR NOT JAVA_INCLUDE_PATH2)
+    message(
+        WARNING
+        "BUILD_JAVA_BINDINGS is ON but no JDK was found - skipping numstore_jni (set JAVA_HOME)"
+    )
+    return()
+endif()
+
+file(
+    GLOB NS_JAVA_SRCS
+    CONFIGURE_DEPENDS
+    ${CMAKE_CURRENT_SOURCE_DIR}/../java/com/numstore/*.java
 )
 
-add_library(numstore_jni SHARED ns_jni.c)
+set(NS_JNI_HEADER_DIR ${CMAKE_CURRENT_BINARY_DIR}/include)
+add_custom_command(
+    OUTPUT ${NS_JNI_HEADER_DIR}/com_numstore_Native.h
+    COMMAND
+        ${Java_JAVAC_EXECUTABLE} -h ${NS_JNI_HEADER_DIR} -d
+        ${CMAKE_CURRENT_BINARY_DIR}/classes ${NS_JAVA_SRCS}
+    DEPENDS ${NS_JAVA_SRCS}
+    COMMENT "Generating com_numstore_Native.h with javac -h"
+    VERBATIM
+)
+
+add_library(
+    numstore_jni
+    SHARED
+    ns_jni.c
+    ${NS_JNI_HEADER_DIR}/com_numstore_Native.h
+)
 
 target_include_directories(
     numstore_jni
-    PRIVATE ${JNI_INCLUDE_DIRS} "${NUMSTORE_JNI_HEADER_DIR}"
+    PRIVATE ${JAVA_INCLUDE_PATH} ${JAVA_INCLUDE_PATH2} ${NS_JNI_HEADER_DIR}
 )
 
-target_link_libraries(numstore_jni PRIVATE ns_nsdb)
+target_link_libraries(numstore_jni PRIVATE numstore_nsdb)

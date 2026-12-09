@@ -9,5 +9,5 @@ list(
     ${CMAKE_CURRENT_SOURCE_DIR}/ns_page_var_tail.c
 )
 
-ns_add_library(ns_page ${NS_PAGE_SRCS})
-target_link_libraries(ns_page PUBLIC ns_common)
+ns_add_library(numstore_page ${NS_PAGE_SRCS})
+target_link_libraries(numstore_page PUBLIC numstore_core)

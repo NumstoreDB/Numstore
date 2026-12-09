@@ -73,7 +73,7 @@ export PKG_CONFIG_PATH="$HOME/.local/lib/pkgconfig"
 cc -std=c11 myprog.c $(pkg-config --cflags --libs numstore) -o myprog
 ```
 
-The install puts the header, the nine archives and `numstore.pc` under the
+The install puts the header, the ten archives and `numstore.pc` under the
 prefix. `pkg-config` gives the include path and the archives in link order, and
 `-pthread -lm` on Linux. For a debug build, use
 `-B build/debug -DCMAKE_BUILD_TYPE=Debug` instead.

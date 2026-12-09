@@ -6,11 +6,10 @@ fn main() {
     // Link with the numstore libraries. A static library comes before the
     // ones it depends on
     println!("cargo:rustc-link-search=native={}", lib);
-    for name in ["ns_common"] {
+    for name in ["numstore_core"] {
         println!("cargo:rustc-link-lib=static={}", name);
     }
 
     // Re generate on changed
-    println!("cargo:rerun-if-changed=../../c/numstore/include/numstore.h");
     println!("cargo:rerun-if-env-changed=NUMSTORE_LIB_DIR");
 }

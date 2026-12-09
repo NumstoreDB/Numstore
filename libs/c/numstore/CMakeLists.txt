@@ -10,13 +10,12 @@ endif()
 
 # The public library: the ns_* api in include/numstore.h, and the tests that
 # need the whole database
-ns_add_library(ns_numstore ${NS_NUMSTORE_SRCS})
-add_library(numstore::numstore ALIAS ns_numstore)
-target_link_libraries(ns_numstore PUBLIC ns_nsdb)
+ns_add_library(numstore ${NS_NUMSTORE_SRCS})
+target_link_libraries(numstore PUBLIC numstore_nsdb)
 
 # The one public header
 target_include_directories(
-    ns_numstore
+    numstore
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>

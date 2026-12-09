@@ -1,4 +1,4 @@
-#include "common/Latch.hpp"
+#include "core/Latch.hpp"
 
 #include "ns_testing.h"
 

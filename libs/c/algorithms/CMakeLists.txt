@@ -4,5 +4,8 @@ add_subdirectory(numstore)
 add_subdirectory(rope)
 add_subdirectory(var)
 
-ns_add_library(ns_algorithms ${NS_ALGORITHMS_SRCS})
-target_link_libraries(ns_algorithms PUBLIC ns_types ns_nscore)
+ns_add_library(numstore_algorithms ${NS_ALGORITHMS_SRCS})
+target_link_libraries(
+    numstore_algorithms
+    PUBLIC numstore_nslang numstore_nscore
+)

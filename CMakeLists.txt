@@ -54,16 +54,15 @@ if(BUILD_RUST_BINDINGS)
     # for many rust modules - see build.rs in rust crates
     corrosion_set_env_vars(
         numstore_rs
-        NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:ns_numstore>
+        NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:numstore>
     )
-    add_dependencies(_cargo-build_numstore_rs ns_numstore)
+    add_dependencies(_cargo-build_numstore_rs numstore)
 
-    # nslang_rs pulls in common-rs, which links ns_common
     corrosion_set_env_vars(
         nslang_rs
-        NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:ns_common>
+        NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:numstore_core>
     )
-    add_dependencies(_cargo-build_nslang_rs ns_common)
+    add_dependencies(_cargo-build_nslang_rs numstore_core)
 endif()
 
 #####################################################################
@@ -72,8 +71,12 @@ add_subdirectory(libs)
 
 #####################################################################
 ### Any type of executable app
-add_subdirectory(apps)
+if(BUILD_APPS)
+    add_subdirectory(apps)
+endif()
 
 #####################################################################
 ### Sample programs
-add_subdirectory(samples)
+if(BUILD_SAMPLES)
+    add_subdirectory(samples)
+endif()

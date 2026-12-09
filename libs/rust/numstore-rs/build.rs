@@ -12,15 +12,15 @@ fn main() {
     // ones it depends on
     println!("cargo:rustc-link-search=native={}", lib);
     for name in [
-        "ns_numstore",
-        "ns_nsdb",
-        "ns_algorithms",
-        "ns_nscore",
-        "ns_disk_wal",
-        "ns_disk_pager",
-        "ns_types",
-        "ns_page",
-        "ns_common",
+        "numstore",
+        "numstore_nsdb",
+        "numstore_algorithms",
+        "numstore_nscore",
+        "numstore_disk_wal",
+        "numstore_disk_pager",
+        "numstore_nslang",
+        "numstore_page",
+        "numstore_core",
     ] {
         println!("cargo:rustc-link-lib=static={}", name);
     }

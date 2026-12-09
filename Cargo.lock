@@ -64,7 +64,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "common-rs"
+name = "core-rs"
 version = "0.1.0"
 
 [[package]]
@@ -136,7 +136,7 @@ dependencies = [
 name = "nslang-rs"
 version = "0.1.0"
 dependencies = [
- "common-rs",
+ "core-rs",
 ]
 
 [[package]]

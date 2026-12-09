@@ -1,6 +1,6 @@
 use core::fmt;
 
-use common_rs::stdtypes::t_size;
+use core_rs::stdtypes::t_size;
 
 use crate::serializable::Deserializer;
 use crate::serializable::Error as SError;
@@ -94,7 +94,7 @@ mod tests {
     use crate::parser::compile_type;
     use crate::types::prim::{Prim, CF128, I8, U16, U32, U8};
     use crate::types::types::sarray;
-    use common_rs::error::ErrorCode;
+    use core_rs::error::ErrorCode;
 
     fn mk<'a>(fields: Vec<(&'a str, Type<'a>)>) -> Struct<'a> {
         Struct::from_fields(fields)

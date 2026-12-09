@@ -1,6 +1,6 @@
 use core::fmt;
 
-use common_rs::stdtypes::t_size;
+use core_rs::stdtypes::t_size;
 
 use crate::serializable::Deserializer;
 use crate::serializable::Serializable;
@@ -107,7 +107,7 @@ mod tests {
     use super::*;
     use crate::types::prim::{Prim, I8, U32, U8};
     use crate::types::types::strct;
-    use common_rs::error::ErrorCode;
+    use core_rs::error::ErrorCode;
 
     /// rank = 3, dims = 10 11 12, T_PRIM U32
     fn bytes(rank: u16, dims: &[u32], tail: &[u8]) -> Vec<u8> {

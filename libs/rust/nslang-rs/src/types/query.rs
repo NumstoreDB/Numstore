@@ -1,4 +1,4 @@
-use common_rs::stdtypes::{b_size, sb_size};
+use core_rs::stdtypes::{b_size, sb_size};
 
 use crate::types::types::Type;
 use crate::types::user_stride::UserStride;

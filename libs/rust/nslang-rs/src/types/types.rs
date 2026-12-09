@@ -1,6 +1,6 @@
 use core::fmt;
 
-use common_rs::stdtypes::t_size;
+use core_rs::stdtypes::t_size;
 
 use crate::serializable::Deserializer;
 use crate::serializable::Error as SError;
@@ -148,7 +148,7 @@ impl<'a> Serializable<'a> for Type<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use common_rs::error::ErrorCode;
+    use core_rs::error::ErrorCode;
 
     fn deser(bytes: &[u8]) -> std::result::Result<Type<'_>, SError> {
         Deserializer::new(bytes).get()

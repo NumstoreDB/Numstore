@@ -1,5 +1,4 @@
 plugins {
-    // Downloads the JDK that the java toolchain asks for when it is missing
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
