@@ -11,7 +11,7 @@ string(
 )
 project(numstore VERSION ${NUMSTORE_CMAKE_VERSION} LANGUAGES C)
 
-include(GNUInstallDirs)
+# Add some feature flags
 include(cmake/FeatureFlags.cmake)
 
 # Rust always links the release CRT (/defaultlib:msvcrt), even in debug builds.
@@ -22,51 +22,31 @@ if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
 endif()
 
+# C standard is 11 (it uses atomics)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
+# For release remove all logs
 add_compile_definitions($<$<CONFIG:Release>:NLOG>)
+
+# I use this so often - probably should remove it for all
+# users - it generates compile_commands.json which is useful
+# for tools like clang-server
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# Nice standard directory names
+include(GNUInstallDirs)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
 #####################################################################
-### The numstore libraries
-add_subdirectory(libs)
-
-#####################################################################
-### pynumstore
-### scikit-build-core defines SKBUILD, and a wheel build wants nothing else.
-if(SKBUILD)
-    find_package(
-        Python
-        3.9
-        REQUIRED
-        COMPONENTS Interpreter Development.Module NumPy
-    )
-
-    python_add_library(
-        _pynumstore
-        MODULE
-        WITH_SOABI
-        libs/python/pynumstore/ns_pynumstore.c
-    )
-    # pynumstore sits on the nsdb layer, not on the public ns_* api, so it
-    # needs ns_nsdb (and what that links to) and nothing of ns_numstore
-    target_link_libraries(_pynumstore PRIVATE ns_nsdb Python::NumPy)
-    set_target_properties(_pynumstore PROPERTIES C_VISIBILITY_PRESET hidden)
-
-    install(TARGETS _pynumstore LIBRARY DESTINATION pynumstore COMPONENT python)
-
-    return()
-endif()
-
-#####################################################################
 ### Rust setup
 include(cmake/Rust.cmake)
 
+# Add the library directory for numstore
+# this is pulled in as an environment variable
+# for many rust modules - see build.rs in rust crates
 corrosion_set_env_vars(
     numstore_rs
     NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:ns_numstore>
@@ -74,9 +54,13 @@ corrosion_set_env_vars(
 add_dependencies(_cargo-build_numstore_rs ns_numstore)
 
 #####################################################################
-### apps
+### The numstore libraries
+add_subdirectory(libs)
+
+#####################################################################
+### Any type of executable app
 add_subdirectory(apps)
 
 #####################################################################
-### samples
+### Sample programs
 add_subdirectory(samples)

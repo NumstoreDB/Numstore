@@ -68,6 +68,8 @@ i32 stream_read (struct stream *dest, u32 size, u32 n, struct stream *src, error
 i32 stream_bread (void *dest, u32 size, u32 n, struct stream *src, error *e);
 i32 stream_bwrite (const void *buf, u32 size, u32 n, struct stream *dest, error *e);
 
+/////////////////////////////////////////////
+/// Raw byte I/O streams
 struct stream_ibuf_ctx
 {
   const u8 *buf;
@@ -107,5 +109,22 @@ void stream_dyn_obuf_init (struct stream *s, struct stream_dyn_obuf_ctx *ctx, u3
 
 #define ostream_create_from_array(name, buffer) \
   ostream_create_from (name, (buffer), sizeof (buffer))
+
+/////////////////////////////////////////////
+/// Casting I/O streams
+
+struct stream_ibuf_cast_ctx
+{
+  const u8 *buf;
+  u32       size;
+  u32       pos;
+};
+
+struct stream_obuf_cast_ctx
+{
+  u8 *buf;
+  u32 cap;
+  u32 pos;
+};
 
 #endif

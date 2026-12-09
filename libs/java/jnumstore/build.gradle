@@ -1,0 +1,80 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'com.numstore'
+version = '0.1.0-SNAPSHOT'
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+
+def repoRoot = rootProject.projectDir.parentFile.parentFile
+
+def detectPlatform = {
+    def osName = System.getProperty('os.name').toLowerCase()
+    def archName = System.getProperty('os.arch').toLowerCase()
+
+    def os = osName.contains('mac') ? 'macos'
+           : osName.contains('win') ? 'windows'
+           : 'linux'
+    def arch = (archName == 'aarch64' || archName == 'arm64') ? 'aarch64' : 'x86_64'
+    return "${os}-${arch}"
+}
+
+tasks.named('compileJava', JavaCompile) {
+    options.release = 17
+    options.headerOutputDirectory.set(layout.buildDirectory.dir('generated/jni'))
+}
+
+tasks.register('configureJni', Exec) {
+    onlyIf { !file("${repoRoot}/build/CMakeCache.txt").exists() }
+    workingDir repoRoot
+    commandLine 'cmake', '-B', 'build', '-DNUMSTORE_BUILD_JAVA=ON'
+}
+
+tasks.register('buildJni', Exec) {
+    dependsOn 'compileJava', 'configureJni'
+    workingDir repoRoot
+    commandLine 'cmake', '--build', 'build', '--target', 'numstore_jni'
+}
+
+tasks.named('processResources', ProcessResources) {
+    dependsOn 'buildJni'
+    from("${repoRoot}/build/lib") {
+        include '*numstore_jni*.dylib', '*numstore_jni*.so', '*numstore_jni*.dll'
+        into "META-INF/native/${detectPlatform()}"
+    }
+    doLast {
+        def nativeDir = file("${destinationDir}/META-INF/native/${detectPlatform()}")
+        if (!nativeDir.exists() || nativeDir.listFiles().length == 0) {
+            throw new GradleException("numstore_jni native library was not bundled into ${nativeDir}")
+        }
+    }
+}
+
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}

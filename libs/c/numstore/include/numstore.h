@@ -157,6 +157,10 @@ int ns_visit_nsdb_vars (nsdb_t *db, nsdb_var_consumer consumer, nsdb_txn_t *tx, 
 nsdb_plan_t *ns_plan_fcreate (nsdb_t *db, const char *fmt, ...);
 void ns_plan_free (nsdb_plan_t *plan);
 
+// Plan getters
+sb_size plan_get_byte_size (nsdb_plan_t *plan);
+sb_size plan_get_len (nsdb_plan_t *plan);
+
 /**
  * Execute a single query.
  *
