@@ -23,7 +23,7 @@ jobs:
         include:
           - { runner: ubuntu-24.04 }
           - { runner: ubuntu-24.04-arm }
-          # - { runner: macos-15 } - I think github disabled this one as default
+          - { runner: macos-15 } 
           - { runner: macos-15-intel }
           - { runner: windows-2025,   msvc_arch: x64 }
           - { runner: windows-11-arm, msvc_arch: arm64 }
