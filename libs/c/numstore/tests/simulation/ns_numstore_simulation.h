@@ -20,6 +20,10 @@
 #include "os/ns_os.h"
 #include "tests/simulation/ns_operation_generator.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct ns_simulation_params
 {
   u64          seed;
@@ -89,5 +93,9 @@ err_t ns_simul_step (struct ns_simulation *meta, error *e);
 // ever need operations on the stack
 err_t ns_simul_step_with (struct ns_simulation *meta, struct operation *op, error *e);
 struct rand_op_params simtorandopp (struct ns_simulation *meta);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // NSS_SWARM_TEST_FIXTURE_H

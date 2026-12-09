@@ -24,6 +24,10 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define DEFAULT_VARIABLE    "."
 #define MAX_VARIABLE_LENGTH 4096
 
@@ -87,5 +91,9 @@ b_size var_resolve_nelem (
     t_size           size,
     sb_size          stride
 );
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // VARIABLES_H

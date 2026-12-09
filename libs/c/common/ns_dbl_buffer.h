@@ -20,6 +20,10 @@
 #include "ns_latch.h"       // latch
 #include "ns_stdtypes.h"    // u32 ...etc
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc;
 
 struct dbl_buffer
@@ -43,5 +47,9 @@ err_t dblb_append (struct dbl_buffer *d, const void *data, u32 nelem, error *e);
 err_t dblb_ensure_space (struct dbl_buffer *d, u32 nelem, error *e);
 void *dblb_append_alloc (struct dbl_buffer *d, u32 nelem, error *e);
 void dblb_reset (struct dbl_buffer *d);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

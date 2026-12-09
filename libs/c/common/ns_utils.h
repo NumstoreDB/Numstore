@@ -18,6 +18,10 @@
 #include "ns_platform.h" // HEADER_FUNC
 #include "ns_stdtypes.h" // u32
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 ////////////////////////////////////////////////////////////
 // SIMPLE UTILITIES
 
@@ -69,6 +73,10 @@ memcpy_inc (void *dest, const void *src, u64 len)
   memcpy (dest, src, len);
   return len;
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // UTILS_H
        //

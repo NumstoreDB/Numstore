@@ -36,6 +36,10 @@
 #  include <time.h>
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct i_file   i_file;
 typedef struct i_thread i_thread;
 typedef struct i_mutex  i_mutex;
@@ -189,5 +193,9 @@ void i_sleep_us (u64 us);
 
 #define i_sleep_ms(ms) i_sleep_us (1000 * (u64)(ms))
 #define i_sleep_s(s)   i_sleep_us (1000000 * (u64)(s))
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // NS_OS_H

@@ -21,6 +21,10 @@
 #include <stdatomic.h>
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: GRLock
  * ----------------------------------------------------------------------------
@@ -89,5 +93,9 @@ gr_lock_notimeout (struct gr_lock *l, enum lock_mode mode, error *e)
 {
   return gr_lock (l, mode, 9999999999, e);
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

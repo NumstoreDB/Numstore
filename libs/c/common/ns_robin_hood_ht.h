@@ -44,12 +44,20 @@
 
 #ifndef KTYPE
 #  define KTYPE int
+
+#  ifdef __cplusplus
+extern "C" {
+#  endif
 #endif
 #ifndef VTYPE
 #  define VTYPE int
 #endif
 #ifndef SUFFIX
 #  define SUFFIX int
+#  ifdef __cplusplus
+}
+#  endif
+
 #endif
 
 #define HDATA_T      RH__XCAT (hdata_, SUFFIX)

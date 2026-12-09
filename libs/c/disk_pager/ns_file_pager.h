@@ -30,6 +30,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: File Pager
  * ----------------------------------------------------------------------------
@@ -70,4 +74,8 @@ err_t fpgr_write_header (struct file_pager *p, const u8 *src, u32 ofst, u32 size
 err_t fpgr_read_header (struct file_pager *p, u8 *dest, u32 ofst, u32 size, error *e);
 
 err_t fpgr_crash (struct file_pager *p, error *e);
+#ifdef __cplusplus
+}
+#endif
+
 #endif // FILE_PAGER_H

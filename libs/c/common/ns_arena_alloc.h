@@ -29,6 +29,10 @@
 #include "ns_stdtypes.h"
 #include "os/ns_malloc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc_settings
 {
   u32          max_alloc_size;
@@ -94,5 +98,9 @@ void builder_free (struct builder *b);
   builder_init (&(name), alloc)
 
 #define BUILDER_CLOSE(name) builder_free (&(name))
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

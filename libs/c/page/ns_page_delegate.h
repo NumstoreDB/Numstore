@@ -23,6 +23,10 @@
 #include "ns_page_var_tail.h"
 #include "ns_stdtypes.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Page Delegate
  ******************************************************************************/
@@ -413,5 +417,9 @@ make_valid (page *p)
     }
   }
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

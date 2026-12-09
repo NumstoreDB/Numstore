@@ -21,6 +21,10 @@
 #include "ns_stdtypes.h"
 #include "os/ns_malloc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * A buffer meant to mimic the structure of a chain of inner nodes
  * in memory - used specifically for re writing inner node layers.
@@ -189,5 +193,9 @@ bool nupd_done_consuming_left (const struct node_updates *s);
 bool nupd_done_consuming_right (const struct node_updates *s);
 bool nupd_done_left (struct node_updates *s);
 bool nupd_done_right (struct node_updates *s);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // NS_NODE_UPDATES_H

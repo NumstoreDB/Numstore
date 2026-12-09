@@ -21,6 +21,10 @@
 #include "ns_platform.h"
 #include "ns_stdtypes.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Free Space Map
  ******************************************************************************/
@@ -124,5 +128,9 @@ err_t fsm_validate_for_db (const page *hl, error *e);
 
 // Utils
 void i_log_fsm (int level, const page *t);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

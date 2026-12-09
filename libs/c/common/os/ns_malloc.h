@@ -19,6 +19,10 @@
 #include "ns_error.h"
 #include "ns_stdtypes.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 ////////////////////////////
 /// Global allocator interface
 
@@ -60,5 +64,9 @@ void faulty_mem_free (struct i_mem mem);
     }                                        \
   }                                          \
   while (0)
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

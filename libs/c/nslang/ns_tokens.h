@@ -21,6 +21,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Tokens
  * ----------------------------------------------------------------------------
@@ -242,5 +246,9 @@ tt_is_opcode (enum token_t ttype)
 bool token_equal (const struct token *left, const struct token *right);
 
 const char *tt_tostr (enum token_t t);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

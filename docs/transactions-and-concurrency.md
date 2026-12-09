@@ -71,5 +71,4 @@ Limits
 ------
 
 Numstore doesn't support concurrent readers and writers across threads or
-processes. Use one handle per file with one transaction at a time. A crash at
-any point is still safe - that's what [recovery](durability.md) is for.
+processes. Use one handle per file with one transaction at a time.

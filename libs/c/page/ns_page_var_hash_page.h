@@ -23,6 +23,10 @@
 #include "ns_stdtypes.h"
 #include "ns_string.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: var_hash_page
  * ----------------------------------------------------------------------------
@@ -94,5 +98,9 @@ err_t vh_validate_for_db (const page *p, error *e);
 
 // Utils
 void i_log_vh (int level, const page *vh);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -22,6 +22,10 @@
 #include "ns_platform.h"
 #include "ns_stdtypes.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: var_tail
  ******************************************************************************/
@@ -63,7 +67,7 @@ vt_get_bytes (page *p)
 {
   DBG_ASSERT (page_base, p);
   return (struct bytes){
-      .head = (void *)&p->raw[VT_DATA_OFST],
+      .head = (u8 *)&p->raw[VT_DATA_OFST],
       .len  = NS_PAGE_SIZE - VT_DATA_OFST,
   };
 }
@@ -73,7 +77,7 @@ vt_get_bytes_imut (const page *p)
 {
   DBG_ASSERT (page_base, p);
   return (struct cbytes){
-      .head = (void *)&p->raw[VT_DATA_OFST],
+      .head = (const u8 *)&p->raw[VT_DATA_OFST],
       .len  = NS_PAGE_SIZE - VT_DATA_OFST,
   };
 }
@@ -83,5 +87,9 @@ err_t vt_validate_for_db (const page *p, error *e);
 
 // Utils
 void i_log_vt (int level, const page *vp);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -21,6 +21,10 @@
 #include "ns_stdtypes.h" // u32 ...etc
 #include "ns_string.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc;
 
 /// The longest source text lex_tokens accepts. Its length is a u32, so
@@ -65,5 +69,9 @@ err_t rand_varname (
     u32                 maxlen,
     error              *e
 );
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

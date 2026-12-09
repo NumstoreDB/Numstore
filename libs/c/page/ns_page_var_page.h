@@ -22,6 +22,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  *
  * SECTION: Var Page
@@ -84,5 +88,9 @@ err_t vp_validate_for_db (const page *p, error *e);
 
 // Utils
 void i_log_vp (int level, const page *vp);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

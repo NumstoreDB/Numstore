@@ -20,17 +20,25 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+enum lt_lock_type
+{
+  LOCK_DB,
+  LOCK_PAGE, // -> LOCK_DB
+};
+
+union lt_lock_data {
+  pgno pg;
+};
+
 struct lt_lock
 {
-  enum lt_lock_type
-  {
-    LOCK_DB,
-    LOCK_PAGE, // -> LOCK_VHMAP
-  } type;
+  enum lt_lock_type  type;
 
-  union lt_lock_data {
-    pgno pg;
-  } data;
+  union lt_lock_data data;
 };
 
 u32 lt_lock_key (struct lt_lock lock);
@@ -59,5 +67,9 @@ lock_page (pgno pg)
 {
   return lock_create (LOCK_PAGE, (union lt_lock_data){.pg = pg});
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -25,6 +25,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Serializer
  * ----------------------------------------------------------------------------
@@ -39,7 +43,11 @@ struct serializer
   const u32 dcap;
 };
 
+// Not visible from C++: latch is std::atomic there, which makes the struct
+// non-copyable, so C++ returns it through a hidden pointer and C does not
+#ifndef __cplusplus
 struct serializer srlizr_create (u8 *data, u32 dcap);
+#endif
 
 bool srlizr_write (struct serializer *dest, const void *src, u32 len);
 #define srlizr_write_expect(dest, src, len)   \
@@ -63,7 +71,11 @@ struct deserializer
   const u32 dlen;
 };
 
+// Not visible from C++: latch is std::atomic there, which makes the struct
+// non-copyable, so C++ returns it through a hidden pointer and C does not
+#ifndef __cplusplus
 struct deserializer dsrlizr_create (const u8 *data, u32 dlen);
+#endif
 
 bool dsrlizr_read (void *dest, u32 dlen, struct deserializer *src);
 #define dsrlizr_read_expect(dest, dlen, src)   \
@@ -72,5 +84,9 @@ bool dsrlizr_read (void *dest, u32 dlen, struct deserializer *src);
     ASSERT (ret);                              \
   }                                            \
   while (0)
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // SERIAL_H

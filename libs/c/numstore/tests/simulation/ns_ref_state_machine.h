@@ -19,6 +19,10 @@
 #include "ns_stdtypes.h"
 #include "types/ns_types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * A reference stepper - uses in memory data
  * to mock the database out - this one is accurate
@@ -73,5 +77,9 @@ sb_size ns_ref_insert (struct ns_ref *ref, void *data, b_size ofst, b_size len, 
 b_size ns_ref_remove (struct ns_ref *ref, void *dest, struct stride str);
 b_size ns_ref_read (struct ns_ref *ref, void *dest, struct stride str);
 b_size ns_ref_write (struct ns_ref *ref, void *data, struct stride str);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

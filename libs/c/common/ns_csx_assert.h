@@ -18,6 +18,10 @@
 #include "ns_logging.h"  // i_log...
 #include "ns_platform.h" // UNREACHABLE_HINT, HEADER_FUNC
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define crash()              \
   do {                       \
     UNREACHABLE_WARN_PUSH () \
@@ -115,6 +119,10 @@ gte0 (int val)
 #  define DBG_ASSERT(name, expr) ((void)sizeof ((expr)))
 
 #  define DBG_ASSERT_IF_NN(name, expr)
+#endif
+
+#ifdef __cplusplus
+}
 #endif
 
 #endif // CSX_ASSERT_H

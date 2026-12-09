@@ -22,6 +22,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc;
 struct type;
 
@@ -45,5 +49,9 @@ struct type *subtype_get_type (
     struct arena_alloc   *alloc,
     error                *e
 );
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

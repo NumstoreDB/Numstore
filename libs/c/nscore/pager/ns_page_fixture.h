@@ -28,6 +28,10 @@
 
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * TODO - split these into seperate modules - keep this just page fixture
  */
@@ -142,5 +146,9 @@ struct page_tree_builder
 };
 
 err_t build_page_tree (struct page_tree_builder *builder, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

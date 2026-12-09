@@ -50,6 +50,12 @@ gmon.out
 bb.out
 bb.out.*
 
+# Gradle cache and Eclipse project files (libs/java)
+.gradle/
+.project
+.classpath
+.settings/
+
 # Editors and OS
 .DS_Store
 .idea/

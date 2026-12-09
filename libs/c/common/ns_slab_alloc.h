@@ -25,6 +25,10 @@
 #include "ns_stdtypes.h" // u32
 #include "os/ns_malloc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Slab Allocator
  * ----------------------------------------------------------------------------
@@ -64,13 +68,12 @@ struct slab;
  */
 struct slab_alloc
 {
-  struct i_mem        mem;
-  struct slab        *head;
-  struct slab        *current;
-  latch               l;
-  u32                 size;
-  u32                 cap_per_slab;
-  struct arena_alloc *alloc;
+  struct i_mem mem;
+  struct slab *head;
+  struct slab *current;
+  latch        l;
+  u32          size;
+  u32          cap_per_slab;
 };
 
 /**
@@ -113,5 +116,9 @@ void *slab_alloc_alloc (struct slab_alloc *alloc, error *e);
  * @param ptr Target memory location to return back to the vacancy pool.
  */
 void slab_alloc_free (struct slab_alloc *alloc, void *ptr);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

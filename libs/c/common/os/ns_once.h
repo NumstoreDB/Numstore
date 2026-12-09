@@ -30,6 +30,10 @@
 #  include <time.h>
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #if PLATFORM_WINDOWS
 typedef INIT_ONCE i_once;
 #  define I_ONCE_INIT INIT_ONCE_STATIC_INIT
@@ -39,5 +43,9 @@ typedef pthread_once_t i_once;
 #endif
 
 void i_once_run (i_once *once, void (*fn) (void));
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

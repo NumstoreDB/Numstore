@@ -31,6 +31,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 enum err_code
 {
   SUCCESS                        = 0,  // Operation completed successfully.
@@ -145,6 +149,10 @@ err_t error_trace_at (error *e, const char *file, int line, const char *func);
 
 #ifdef NDEBUG
 #  define FAULT(expr, label) unlikely (expr)
+#endif
+
+#ifdef __cplusplus
+}
 #endif
 
 #endif // ERROR_H

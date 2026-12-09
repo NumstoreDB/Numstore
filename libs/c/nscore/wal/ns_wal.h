@@ -27,6 +27,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define WAL_RECORDS_POS   (sizeof (lsn))
 #define WAL_START_LSN_POS 0
 
@@ -94,6 +98,10 @@ lsn wal_append_clr_log (struct wal *w, struct wal_clr_write clr);
 
 #ifndef NDEBUG
 void wal_ensure_flush_next (struct wal *w);
+#endif
+
+#ifdef __cplusplus
+}
 #endif
 
 #endif // WAL_H

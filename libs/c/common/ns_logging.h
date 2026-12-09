@@ -27,6 +27,10 @@
 
 #include <stdio.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Logging
  ******************************************************************************/
@@ -206,5 +210,9 @@ void print_entry (const char *key, const char *value);
 void print_last_entry (const char *key, const char *value);
 
 void print_json_end (void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // LOGGING_H

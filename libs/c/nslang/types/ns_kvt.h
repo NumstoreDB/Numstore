@@ -21,6 +21,10 @@
 #include "ns_stdtypes.h"
 #include "ns_string.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Key Value Type List
  * ----------------------------------------------------------------------------
@@ -53,5 +57,9 @@ struct kvt_list_builder kvlb_create (struct builder *b);
 err_t kvlb_accept_key (struct kvt_list_builder *ub, struct string key, error *e);
 err_t kvlb_accept_type (struct kvt_list_builder *ub, struct type *t, error *e);
 err_t kvlb_build (struct kvt_list *dest, struct kvt_list_builder *ub, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

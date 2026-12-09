@@ -25,6 +25,10 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct string;
 
 typedef enum
@@ -98,5 +102,9 @@ void htable_foreach (
     void (*action) (struct hnode *v, void *ctx),
     void *ctx
 );
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // HTABLE_H

@@ -26,6 +26,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: String
  * ----------------------------------------------------------------------------
@@ -68,5 +72,9 @@ bool string_less_equal_string (struct string left, struct string right);
 bool string_greater_equal_string (struct string left, struct string right);
 err_t string_copy (struct string *dest, struct string src, struct i_mem mem, error *e);
 #define strfmt(str) (str)->len, (str)->data
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

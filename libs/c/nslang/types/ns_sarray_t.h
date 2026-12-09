@@ -23,6 +23,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc;
 struct builder;
 struct deserializer;
@@ -75,5 +79,9 @@ err_t sarray_t_random (
     error              *e
 );
 bool sarray_t_equal (const struct sarray_t *left, const struct sarray_t *right);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

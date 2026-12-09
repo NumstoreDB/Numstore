@@ -24,6 +24,10 @@
 #include "pager/ns_pager.h"
 #include "types/ns_variables.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 err_t numstore_init_pager (struct pager *p, error *e);
 
 sb_size numstore_insert_from_name (
@@ -165,5 +169,9 @@ err_t numstore_create (
     struct variable    *var,    // If not null - save the variable
     error              *e
 );
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

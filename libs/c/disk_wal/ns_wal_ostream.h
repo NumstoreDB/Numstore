@@ -22,6 +22,10 @@
 #include "os/ns_malloc.h"
 #include "os/ns_os.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct wal_ostream
 {
   struct i_mem   mem;
@@ -58,5 +62,9 @@ void walos_write_all (struct wal_ostream *w, u32 *checksum, const void *data, u3
 lsn walos_get_lsn (struct wal_ostream *w);
 err_t walos_zero_tail (struct wal_ostream *w, const void *zeros, u32 len, error *e);
 slsn walos_truncate (struct wal_ostream *w, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

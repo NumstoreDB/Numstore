@@ -11,7 +11,6 @@ const youtubeUrl = `https://www.youtube.com/${site_data.youtube.handle}`
 const siteLinks = [
   { label: 'Home', to: '/' },
   { label: 'Documentation', to: '/docs' },
-  { label: 'Blog', to: '/blog' },
   { label: 'Contact', href: `mailto:${site_data.contact.email}` },
 ]
 </script>

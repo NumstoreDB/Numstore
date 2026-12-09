@@ -31,6 +31,10 @@
 #include "types/ns_query.h"
 #include "types/ns_variables.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /////////////////////////////////////// NSDB
 
 struct nsdb
@@ -315,5 +319,9 @@ sb_size nsdb_plan_write (struct nsdb_plan *st, struct nsdb_txn *tx, const void *
  */
 err_t nsdb_console (struct nsdb *db, const char *query, error *e);
 err_t nsdb_plan_console (struct nsdb_plan *st, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // NSHANDLE_H

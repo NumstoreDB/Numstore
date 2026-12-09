@@ -3,6 +3,10 @@
 
 #include <stdlib.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #ifndef NDEBUG
 /**
  * Only use longjmp in debug builds.
@@ -42,4 +46,7 @@ _Noreturn void intentionally_crash_impl (const char *file, int line, const char 
 
 #else
 #  define intentionally_crash() abort ()
+#endif
+#ifdef __cplusplus
+}
 #endif

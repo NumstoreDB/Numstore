@@ -29,6 +29,10 @@
 #include "ns_slab_alloc.h"
 #include "types/ns_variables.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct mem_vhmap
 {
   struct i_mem      mem;
@@ -54,5 +58,9 @@ void mem_vhmap_remove (struct mem_vhmap *db, struct string name);
 
 // Utilities
 struct var_with_data *mem_vhmap_random (struct mem_vhmap *db);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // MEM_VHMAP_H

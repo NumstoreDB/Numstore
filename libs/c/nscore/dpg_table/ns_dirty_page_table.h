@@ -21,6 +21,10 @@
 #include "ns_stdtypes.h"
 #include "os/ns_malloc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct dpg_table
 {
   struct i_mem      mem;
@@ -59,5 +63,9 @@ err_t dpgt_add_if_ne (struct dpg_table *t, pgno pg, lsn rec_lsn, error *e);
 bool dpgt_get (lsn *dest, struct dpg_table *t, pgno pg);
 void dpgt_remove_expect (struct dpg_table *t, pgno pg);
 void dpgt_update (struct dpg_table *t, pgno pg, lsn new_rec_lsn);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // DIRTY_PAGE_TABLE_H

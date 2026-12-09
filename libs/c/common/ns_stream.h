@@ -28,6 +28,10 @@
 #include <stdatomic.h>
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct stream;
 
 typedef i32 (*stream_pull_fn) (struct stream *s, void *ctx, void *buf, u32 size, u32 n, error *e);
@@ -126,5 +130,9 @@ struct stream_obuf_cast_ctx
   u32 cap;
   u32 pos;
 };
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

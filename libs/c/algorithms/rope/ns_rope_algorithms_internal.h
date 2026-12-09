@@ -24,6 +24,10 @@
 #include "ns_node_updates.h"
 #include "pager/ns_pager.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct seek_v
 {
   page_h pg;
@@ -88,5 +92,9 @@ i32 ns_get_length_to_the_left_of (struct pager *p, pgno pg, error *e);
 i32 ns_get_length_of_layer_that_contains_node (struct pager *p, pgno pg, error
 *e);
 */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // NS_ROPE_INTERNAL_ALGORITHMS_H

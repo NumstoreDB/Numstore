@@ -25,6 +25,10 @@
 #include "pager/ns_pager.h"
 #include "txn_table/ns_txn_table.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct aries_ctx
 {
   /**
@@ -80,5 +84,9 @@ err_t pgr_restart_undo (struct pager *p, struct aries_ctx *ctx, error *e);
 err_t pgr_recover (struct pager *p, error *e);
 
 err_t pgr_detect_wal_and_recover (struct pager *p, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // PAGER_H

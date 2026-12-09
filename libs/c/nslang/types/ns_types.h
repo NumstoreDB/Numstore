@@ -24,70 +24,84 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc;
 struct deserializer;
 struct serializer;
 struct stream;
 
+enum type_t
+{
+  T_PRIM   = 0,
+  T_STRUCT = 1,
+  T_UNION  = 2,
+  T_SARRAY = 3,
+};
+
+enum prim_t
+{
+  U8    = 0,
+  U16   = 1,
+  U32   = 2,
+  U64   = 3,
+  I8    = 4,
+  I16   = 5,
+  I32   = 6,
+  I64   = 7,
+  F16   = 8,
+  F32   = 9,
+  F64   = 10,
+  F128  = 11,
+  CF32  = 12,
+  CF64  = 13,
+  CF128 = 14,
+  CF256 = 15,
+  CI16  = 16,
+  CI32  = 17,
+  CI64  = 18,
+  CI128 = 19,
+  CU16  = 20,
+  CU32  = 21,
+  CU64  = 22,
+  CU128 = 23,
+};
+
+struct struct_t
+{
+  uint16_t       len;
+  struct string *keys;
+  struct type  **types;
+};
+
+struct union_t
+{
+  uint16_t       len;
+  struct string *keys;
+  struct type  **types;
+};
+
+struct sarray_t
+{
+  uint16_t     rank;
+  uint32_t    *dims;
+  struct type *t;
+};
+
 struct type
 {
-  enum type_t
-  {
-    T_PRIM   = 0,
-    T_STRUCT = 1,
-    T_UNION  = 2,
-    T_SARRAY = 3,
-  } type;
+  enum type_t type;
 
   union {
-    enum prim_t
-    {
-      U8    = 0,
-      U16   = 1,
-      U32   = 2,
-      U64   = 3,
-      I8    = 4,
-      I16   = 5,
-      I32   = 6,
-      I64   = 7,
-      F16   = 8,
-      F32   = 9,
-      F64   = 10,
-      F128  = 11,
-      CF32  = 12,
-      CF64  = 13,
-      CF128 = 14,
-      CF256 = 15,
-      CI16  = 16,
-      CI32  = 17,
-      CI64  = 18,
-      CI128 = 19,
-      CU16  = 20,
-      CU32  = 21,
-      CU64  = 22,
-      CU128 = 23,
-    } p;
+    enum prim_t     p;
 
-    struct struct_t
-    {
-      uint16_t       len;
-      struct string *keys;
-      struct type  **types;
-    } st;
+    struct struct_t st;
 
-    struct union_t
-    {
-      uint16_t       len;
-      struct string *keys;
-      struct type  **types;
-    } un;
+    struct union_t  un;
 
-    struct sarray_t
-    {
-      uint16_t     rank;
-      uint32_t    *dims;
-      struct type *t;
-    } sa;
+    struct sarray_t sa;
   };
 };
 
@@ -212,6 +226,10 @@ static struct type MAYBE_UNUSED TCU16  = _mk_prim (CU16);
 static struct type MAYBE_UNUSED TCU32  = _mk_prim (CU32);
 static struct type MAYBE_UNUSED TCU64  = _mk_prim (CU64);
 static struct type MAYBE_UNUSED TCU128 = _mk_prim (CU128);
+#endif
+
+#ifdef __cplusplus
+}
 #endif
 
 #endif // TYPES_H

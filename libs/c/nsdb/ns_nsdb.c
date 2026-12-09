@@ -973,7 +973,7 @@ nsdb_plan_execute (struct nsdb_plan *ns, struct nsdb_txn *user_tx)
       break;
     }
     case QT_DELETE: {
-      ret = numstore_delete (ns->parent->p, &tx->tx, ns->q.delete.name, ns->q.delete.if_exists, e);
+      ret = numstore_delete (ns->parent->p, &tx->tx, ns->q.del.name, ns->q.del.if_exists, e);
       break;
     }
 

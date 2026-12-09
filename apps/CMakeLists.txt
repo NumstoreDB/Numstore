@@ -59,12 +59,14 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
             $<TARGET_PROPERTY:ns_algorithms,SOURCES>
             $<TARGET_PROPERTY:ns_nsdb,SOURCES>
             $<TARGET_PROPERTY:ns_numstore,SOURCES>
+            $<TARGET_PROPERTY:ns_cpp,SOURCES>
         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         COMMENT "Generating unit_tests.c"
         VERBATIM
     )
 
     add_executable(unit_tests ${_unit_tests_c})
-    # ns_numstore links to all the others, so this is every library
-    target_link_libraries(unit_tests PRIVATE ns_numstore)
+    # ns_cpp links to ns_numstore, which links to all the others, so this is
+    # every library
+    target_link_libraries(unit_tests PRIVATE ns_cpp)
 endif()

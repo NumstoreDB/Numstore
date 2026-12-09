@@ -24,6 +24,10 @@
 #include "types/ns_subtype.h"
 #include "types/ns_type_ref.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Parser
  * ----------------------------------------------------------------------------
@@ -187,5 +191,9 @@ err_t parse_type (struct parser *p, struct type *dest, error *e);
 err_t parse_subtype (struct parser *p, struct subtype *dest, error *e);
 err_t parse_type_ref (struct parser *p, struct type_ref *dest, error *e);
 err_t parse_user_stride (struct parser *parser, struct user_stride *dest, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -22,78 +22,100 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+enum query_type
+{
+  // Array Operations
+  QT_READ,
+  QT_WRITE,
+  QT_INSERT,
+  QT_REMOVE,
+
+  // Variable Operations
+  QT_CREATE,
+  QT_DELETE,
+  QT_GET,
+
+  // Meta Operations
+  QT_EXIT,
+  QT_HELP,
+};
+
+struct read_query
+{
+  struct string      name;
+  struct user_stride ustr;
+};
+
+struct write_query
+{
+  struct string      name;
+  struct user_stride ustr;
+};
+
+struct insert_query
+{
+  struct string name;
+  sb_size       ofst;
+  b_size        len;
+};
+
+struct remove_query
+{
+  struct string      name;
+  struct user_stride ustr;
+};
+
+struct create_query
+{
+  struct string name;
+  struct type   type;
+};
+
+struct delete_query
+{
+  struct string name;
+  bool          if_exists;
+};
+
+struct get_query
+{
+  struct string name;
+  bool          if_exists;
+};
+
+struct help_query
+{
+  bool            has_command;
+  enum query_type command;
+};
+
 struct query
 {
-  enum query_type
-  {
-    // Array Operations
-    QT_READ,
-    QT_WRITE,
-    QT_INSERT,
-    QT_REMOVE,
-
-    // Variable Operations
-    QT_CREATE,
-    QT_DELETE,
-    QT_GET,
-
-    // Meta Operations
-    QT_EXIT,
-    QT_HELP,
-  } type;
+  enum query_type type;
 
   union {
     // Array Operations
-    struct read_query
-    {
-      struct string      name;
-      struct user_stride ustr;
-    } read;
+    struct read_query   read;
 
-    struct write_query
-    {
-      struct string      name;
-      struct user_stride ustr;
-    } write;
+    struct write_query  write;
 
-    struct insert_query
-    {
-      struct string name;
-      sb_size       ofst;
-      b_size        len;
-    } insert;
+    struct insert_query insert;
 
-    struct remove_query
-    {
-      struct string      name;
-      struct user_stride ustr;
-    } remove;
+    struct remove_query remove;
 
     // Variable Operations
-    struct create_query
-    {
-      struct string name;
-      struct type   type;
-    } create;
+    struct create_query create;
 
-    struct delete_query
-    {
-      struct string name;
-      bool          if_exists;
-    } delete;
+    struct delete_query del;
 
-    struct get_query
-    {
-      struct string name;
-      bool          if_exists;
-    } get;
+    struct get_query    get;
 
     // Meta Operations
-    struct help_query
-    {
-      bool            has_command;
-      enum query_type command;
-    } help;
+    struct help_query   help;
   };
 };
 
@@ -112,5 +134,9 @@ sb_size ns_query_fcompile (
     struct query       *q,     // destination
     error              *e
 );
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

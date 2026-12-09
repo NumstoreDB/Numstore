@@ -22,6 +22,10 @@
 #include "ns_page_inner_node.h"
 #include "ns_stdtypes.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Page Frame
  * ----------------------------------------------------------------------------
@@ -76,14 +80,16 @@ struct page_frame
  * page_h_xfer_ownership / page_h_xfer_ownership_ptr.
  ******************************************************************************/
 
+enum page_h_mode
+{
+  PHM_NONE,
+  PHM_S,
+  PHM_X,
+};
+
 typedef struct
 {
-  enum
-  {
-    PHM_NONE,
-    PHM_S,
-    PHM_X,
-  } mode;
+  enum page_h_mode mode;
 
   // Read context stuff
   struct
@@ -261,7 +267,7 @@ page_h_type (const page_h *h)
     ASSERT (h->mode != PHM_NONE);
     UNREACHABLE (); // LCOV_EXCL_LINE
   }
-  return page_get_type (p);
+  return (enum page_type)page_get_type (p);
 }
 
 HEADER_FUNC struct in_pair
@@ -276,4 +282,8 @@ in_pair_from_pgh (const page_h *pg)
       .key = dlgt_get_size (page_h_ro (pg)),
   };
 }
+#ifdef __cplusplus
+}
+#endif
+
 #endif // PAGE_H_H

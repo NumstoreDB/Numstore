@@ -13,7 +13,6 @@ The query language
     * [A bare index](#a-bare-index)
   * [READ](#read)
   * [REMOVE](#remove)
-* [Next steps](#next-steps)
 
 Start a session
 ---------------
@@ -117,7 +116,7 @@ Var(name='counts', type='u32', length=0, tsize=4)
 
 1. `name` is the variable name.
 2. `type` is the data type of the array - see
-   [The type system](../concepts/types.md).
+   [The type system](types.md).
 3. `length` is the number of elements in the array.
 4. `tsize` is the size in bytes of each element of `counts` (a `u32` is 4
    bytes).

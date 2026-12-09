@@ -25,6 +25,10 @@
 #  include "os/ns_malloc.h"
 #  include "os/ns_os.h"
 
+#  ifdef __cplusplus
+extern "C" {
+#  endif
+
 /// File handle slots. Win32 file handles are multiples of 4 and never NULL,
 /// so NULL and 1 are free to use as sentinels. Any other value is occupied
 /// and IS the HANDLE.
@@ -83,6 +87,10 @@ CONDITION_VARIABLE *windows_cond_alloc (struct windows_os *os, error *e);
 void windows_cond_free (struct windows_os *os, CONDITION_VARIABLE *c);
 struct windows_timer *windows_timer_alloc (struct windows_os *os, error *e);
 void windows_timer_free (struct windows_os *os, struct windows_timer *t);
+
+#  ifdef __cplusplus
+}
+#  endif
 
 #endif // PLATFORM_WINDOWS
 

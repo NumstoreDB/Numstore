@@ -9,7 +9,7 @@ string(
     NUMSTORE_CMAKE_VERSION
     "${NUMSTORE_VERSION}"
 )
-project(numstore VERSION ${NUMSTORE_CMAKE_VERSION} LANGUAGES C)
+project(numstore VERSION ${NUMSTORE_CMAKE_VERSION} LANGUAGES C CXX)
 
 # Add some feature flags
 include(cmake/FeatureFlags.cmake)
@@ -25,6 +25,10 @@ endif()
 # C standard is 11 (it uses atomics)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+
+# libs/cpp wraps the C libraries (std::expected needs C++23)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # For release remove all logs
 add_compile_definitions($<$<CONFIG:Release>:NLOG>)
@@ -42,16 +46,25 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
 #####################################################################
 ### Rust setup
-include(cmake/Rust.cmake)
+if(BUILD_RUST_BINDINGS)
+    include(cmake/Rust.cmake)
 
-# Add the library directory for numstore
-# this is pulled in as an environment variable
-# for many rust modules - see build.rs in rust crates
-corrosion_set_env_vars(
-    numstore_rs
-    NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:ns_numstore>
-)
-add_dependencies(_cargo-build_numstore_rs ns_numstore)
+    # Add the library directory for numstore
+    # this is pulled in as an environment variable
+    # for many rust modules - see build.rs in rust crates
+    corrosion_set_env_vars(
+        numstore_rs
+        NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:ns_numstore>
+    )
+    add_dependencies(_cargo-build_numstore_rs ns_numstore)
+
+    # nslang_rs pulls in common-rs, which links ns_common
+    corrosion_set_env_vars(
+        nslang_rs
+        NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:ns_common>
+    )
+    add_dependencies(_cargo-build_nslang_rs ns_common)
+endif()
 
 #####################################################################
 ### The numstore libraries

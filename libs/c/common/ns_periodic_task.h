@@ -22,6 +22,10 @@
 #include <stdatomic.h>
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Periodic Task
  * ----------------------------------------------------------------------------
@@ -61,5 +65,9 @@ err_t periodic_task_start (
 );
 
 err_t periodic_task_stop (struct periodic_task *t, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // NS_PERIODIC_TASK_H

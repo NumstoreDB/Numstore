@@ -24,12 +24,15 @@ def gen_tests(template_path, output_path, platform):
         "../libs/c/algorithms",
         "../libs/c/nsdb",
         "../libs/c/numstore",
+        "../libs/cpp",
     ]:
         root = Path(root)
         if not root.exists():
             print(f"Error: Directory '{root}' does not exist.", file=sys.stderr)
             sys.exit(1)
-        for path in sorted(root.rglob("*.c")):
+        # C tests and the C++ wrapper tests (same TEST macro)
+        paths = sorted(list(root.rglob("*.c")) + list(root.rglob("*.cpp")))
+        for path in paths:
             if any(d in path.parents for d in skip):
                 continue
             try:

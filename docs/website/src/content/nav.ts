@@ -16,60 +16,19 @@ export interface Tab {
 
 const layout: { label: string; groups: { title?: string; files: string[] }[] }[] = [
   {
-    label: 'Get started',
-    groups: [
-      {
-        files: ['README.md', 'concepts/why-numstore.md', 'getting-started.md', 'glossary.md'],
-      },
-    ],
-  },
-  {
-    label: 'Tutorials',
+    label: 'Docs',
     groups: [
       {
         files: [
-          'tutorials/query-language.md',
-          'tutorials/transactions.md',
-          'tutorials/type-sizes.md',
-          'tutorials/crash-recovery.md',
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Guides',
-    groups: [
-      {
-        title: 'C library',
-        files: [
-          'guides/build-and-link.md',
-          'guides/handle-errors.md',
-          'guides/transactions-in-c.md',
-          'guides/read-data-in-c.md',
-          'guides/structs-and-arrays-in-c.md',
+          'why-numstore.md',
+          'query-language.md',
+          'types.md',
+          'transactions-and-concurrency.md',
         ],
       },
       {
-        title: 'Working with data',
-        files: [
-          'guides/inspect-variables.md',
-          'guides/reuse-queries.md',
-          'guides/move-data-in-python.md',
-          'guides/back-up-a-database.md',
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Concepts',
-    groups: [
-      {
-        files: [
-          'concepts/types.md',
-          'concepts/transactions-and-concurrency.md',
-          'concepts/durability.md',
-          'concepts/errors.md',
-        ],
+        title: 'Project',
+        files: ['ai-usage-policy.md'],
       },
     ],
   },
@@ -89,7 +48,7 @@ export const tabs: Tab[] = layout.map(({ label, groups }) => {
 })
 
 // Where "Read the docs" buttons go.
-export const startPath = pageFor('getting-started.md').path
+export const startPath = pageFor('why-numstore.md').path
 
 const listed = new Set(tabs.flatMap((t) => t.groups.flatMap((g) => g.pages)))
 const unlisted = docs.filter((p) => !listed.has(p))

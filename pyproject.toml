@@ -30,6 +30,8 @@ cmake.build-type = "Release"
 wheel.packages = ["libs/python/pynumstore/src/pynumstore"]
 install.components = ["python"]
 build-dir = "build/wheel/{wheel_tag}"
+# A wheel needs only pynumstore - numstore_jni needs a JDK and a javac header
+cmake.define = { BUILD_JAVA_BINDINGS = "OFF" }
 
 [tool.cibuildwheel]
 archs = ["auto"]

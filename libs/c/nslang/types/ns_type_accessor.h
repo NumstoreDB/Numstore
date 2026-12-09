@@ -26,6 +26,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc;
 struct builder;
 struct type;
@@ -53,23 +57,27 @@ struct type;
  *        SELECT("a", RANGE("c", [{0, 2, 10}, {0, 2, 4}], TAKE)) = [5][2] f32
  ******************************************************************************/
 
+struct select_ta
+{
+  struct string         key;
+  struct type_accessor *sub_ta;
+};
+
+struct range_ta
+{
+  struct user_stride   *dim_accessors;
+  u32                   dlen;
+  struct type_accessor *sub_ta;
+};
+
 struct type_accessor
 {
   enum ta_type type;
 
   union {
-    struct select_ta
-    {
-      struct string         key;
-      struct type_accessor *sub_ta;
-    } select;
+    struct select_ta select;
 
-    struct range_ta
-    {
-      struct user_stride   *dim_accessors;
-      u32                   dlen;
-      struct type_accessor *sub_ta;
-    } range;
+    struct range_ta  range;
   };
 };
 
@@ -154,5 +162,9 @@ err_t tab_accept_stride (
 );
 err_t tab_accept_take (struct type_accessor_builder *builder, error *e);
 err_t tab_build (struct type_accessor *dest, struct type_accessor_builder *builder, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

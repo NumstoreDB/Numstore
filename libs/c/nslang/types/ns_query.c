@@ -59,7 +59,7 @@ query_equal (const struct query *left, const struct query *right)
              != 0;
     }
     case QT_DELETE: {
-      return string_equal (left->delete.name, right->delete.name);
+      return string_equal (left->del.name, right->del.name);
     }
     case QT_GET: {
       return (string_equal (left->get.name, right->get.name)
@@ -117,8 +117,8 @@ query_to_get (struct query *dest, const struct query *q, error *e)
 
     // These carry their own flag
     case QT_DELETE: {
-      name      = q->delete.name;
-      if_exists = q->delete.if_exists;
+      name      = q->del.name;
+      if_exists = q->del.if_exists;
       break;
     }
     case QT_GET: {
@@ -391,7 +391,7 @@ TEST (ns_query_fcompile)
         PRsb_size
     );
     test_assert_int_equal (got.type, QT_DELETE);
-    test_assert (string_equal (got.delete.name, strfcstr (name)));
+    test_assert (string_equal (got.del.name, strfcstr (name)));
 
     ALLOC_CLOSE (alloc);
   }

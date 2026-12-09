@@ -1,9 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
-import { docs, posts } from 'virtual:content'
+import { docs } from 'virtual:content'
 import LandingView from './landing/LandingView.vue'
 import DocPage from './docs/DocPage.vue'
-import BlogIndex from './blog/BlogIndex.vue'
-import BlogPost from './blog/BlogPost.vue'
 import NotFound from './NotFound.vue'
 import { tabFor } from './content/nav'
 import { site_data } from './data'
@@ -20,17 +18,6 @@ const routes: RouteRecordRaw[] = [
     component: DocPage,
     props: { page },
     meta: { title: `${page.title} - ${site_data.name}`, tab: tabFor(page).label },
-  })),
-  {
-    path: '/blog',
-    component: BlogIndex,
-    meta: { title: `Blog - ${site_data.name}`, tab: 'Blog' },
-  },
-  ...posts.map((post) => ({
-    path: post.path,
-    component: BlogPost,
-    props: { post },
-    meta: { title: `${post.title} - ${site_data.name}`, tab: 'Blog' },
   })),
   {
     path: '/:pathMatch(.*)*',

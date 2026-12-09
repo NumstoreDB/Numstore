@@ -24,6 +24,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Circular Buffer
  * ----------------------------------------------------------------------------
@@ -237,5 +241,9 @@ bool cbuffer_peek_front (void *dest, u32 size, const struct cbuffer *b);
     ASSERT (__ret);                                \
   }                                                \
   while (0)
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -22,6 +22,10 @@
 #include "txn_table/ns_txn_table.h"
 #include "types/ns_variables.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 err_t ns_variable_valid (struct pager *p, pgno var_root, error *e);
 
 struct ns_read_var_page_params
@@ -69,27 +73,33 @@ struct ns_write_var_page_params
 
 err_t ns_write_var_page (struct ns_write_var_page_params *params, error *e);
 
+enum ns_find_var_page_mode
+{
+  FP_CREATE,
+  FP_FIND,
+};
+
 struct ns_find_var_page_params
 {
-  struct pager       *p;
-  struct txn         *tx;
-  struct arena_alloc *alloc;
+  struct pager              *p;
+  struct txn                *tx;
+  struct arena_alloc        *alloc;
 
-  struct string       vname;
-  struct variable    *dvar;
+  struct string              vname;
+  struct variable           *dvar;
 
-  enum
-  {
-    FP_CREATE,
-    FP_FIND,
-  } mode;
+  enum ns_find_var_page_mode mode;
 
   // You don't need to set these
-  p_size  hpos;
-  page_h *prev;
-  page_h *cur;
+  p_size                     hpos;
+  page_h                    *prev;
+  page_h                    *cur;
 };
 
 err_t ns_find_var_page (struct ns_find_var_page_params *pms, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

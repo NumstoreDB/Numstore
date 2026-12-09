@@ -23,6 +23,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * Checked arithmetic
  *
@@ -619,5 +623,9 @@ safe_add_mul_u16_err (u16 *dest, u16 arg1, u16 arg2, error *e)
   }
   return safe_add_u16_err (dest, product, e);
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

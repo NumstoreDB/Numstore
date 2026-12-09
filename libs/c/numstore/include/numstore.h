@@ -21,6 +21,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * The printf function suffix for cross platform
  * This is a compiler extension and not standard C
@@ -263,5 +267,9 @@ sb_size ns_plan_write (nsdb_plan_t *plan, nsdb_txn_t *tx, const void *src, b_siz
  */
 void *ns_malloc (nsdb_t *db, nsdb_txn_t *txn, b_size *dlen, const char *fmt, ...);
 void *ns_plan_malloc (nsdb_plan_t *plan, nsdb_txn_t *tx, b_size *dlen);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

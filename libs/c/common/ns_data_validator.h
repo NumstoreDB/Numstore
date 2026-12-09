@@ -19,6 +19,10 @@
 #include "ns_error.h"
 #include "ns_stdtypes.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Data Validator
  * ----------------------------------------------------------------------------
@@ -53,5 +57,9 @@ struct dvalidtr
  * @return Error result
  */
 err_t dvalidtr_random_test (struct dvalidtr *d, u32 size, u32 niters, u64 max_insert, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

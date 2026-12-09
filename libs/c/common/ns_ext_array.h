@@ -20,6 +20,10 @@
 #include "ns_stdtypes.h"
 #include "ns_stride.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct data_writer;
 struct stride;
 
@@ -46,5 +50,9 @@ u64 ext_array_write (const struct ext_array *r, struct stride str, u32 size, con
 u64 ext_array_remove (struct ext_array *r, struct stride str, u32 size, void *dest);
 u64 ext_array_get_len (const struct ext_array *r);
 void ext_array_data_writer (struct data_writer *dest, struct ext_array *arr);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

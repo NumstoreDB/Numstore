@@ -13,6 +13,10 @@ COMMIT := $(shell git rev-parse HEAD 2>/dev/null || echo unknown)
 
 DEBUG_BIN := build/debug/bin
 
+# Extra flags for every cmake configure below, e.g.
+#   make debug NS_CMAKE_FLAGS=-DBUILD_JAVA_BINDINGS=OFF
+NS_CMAKE_FLAGS ?=
+
 ############ Debug
 
 .PHONY: debug
@@ -20,7 +24,7 @@ debug: build/debug/CMakeCache.txt
 	cmake --build build/debug -j12
 
 build/debug/CMakeCache.txt:
-	cmake -S . -B build/debug \
+	cmake -S . -B build/debug $(NS_CMAKE_FLAGS) \
 		-DCMAKE_BUILD_TYPE=Debug \
 		-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
@@ -30,7 +34,7 @@ locking: build/locking/CMakeCache.txt
 	cmake --build build/locking -j12
 
 build/locking/CMakeCache.txt:
-	cmake -S . -B build/locking \
+	cmake -S . -B build/locking $(NS_CMAKE_FLAGS) \
 		-DCMAKE_BUILD_TYPE=Debug \
 		-DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
 		-DEXPERIMENTAL_HIERARCHIAL_TXNS=ON
@@ -65,7 +69,7 @@ release: build/release/CMakeCache.txt
 	cmake --build build/release -j12
 
 build/release/CMakeCache.txt:
-	cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release
+	cmake -S . -B build/release $(NS_CMAKE_FLAGS) -DCMAKE_BUILD_TYPE=Release
 
 
 ############ Website
@@ -94,9 +98,10 @@ GCOVR = gcovr --config .config/gcovr.cfg build/coverage --print-summary
 coverage: build/coverage/html/index.html
 
 build/coverage/CMakeCache.txt:
-	cmake -S . -B build/coverage \
+	cmake -S . -B build/coverage $(NS_CMAKE_FLAGS) \
 		-DCMAKE_BUILD_TYPE=Debug \
 		-DCMAKE_C_FLAGS="--coverage -O0" \
+		-DCMAKE_CXX_FLAGS="--coverage -O0" \
 		-DCMAKE_EXE_LINKER_FLAGS="--coverage" \
 		-DCMAKE_SHARED_LINKER_FLAGS="--coverage"
 
@@ -111,10 +116,6 @@ build/coverage/.stamp: build/coverage/bin/unit_tests build/coverage/bin/ns_simte
 		--dbname build/coverage/simtest.db \
 		--duration 5 \
 		--seed $(SEED)
-	./build/coverage/bin/smfile_sample1_basic_crud
-	./build/coverage/bin/smfile_sample2_transactions
-	./build/coverage/bin/smfile_sample3_stride
-	./build/coverage/bin/smfile_sample4_rollback_commit
 	./build/coverage/bin/ns_sample1_basic_crud
 	touch build/coverage/.stamp
 
@@ -152,7 +153,7 @@ ci-coverage:
 ############ Leak checking
 
 build/memcheck/CMakeCache.txt:
-	cmake -S . -B build/memcheck \
+	cmake -S . -B build/memcheck $(NS_CMAKE_FLAGS) \
 		-DCMAKE_BUILD_TYPE=Debug \
 		-DCMAKE_C_FLAGS="-g3 -O0 -fno-inline -fno-omit-frame-pointer -Wall -Wextra -Werror"
 

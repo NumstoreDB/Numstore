@@ -19,6 +19,10 @@
 #include "ns_stdtypes.h"
 #include "ns_stride.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Data Writer
  * ----------------------------------------------------------------------------
@@ -50,5 +54,9 @@ struct data_writer
   struct data_writer_functions functions;
   void                        *ctx;
 };
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

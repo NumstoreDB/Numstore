@@ -10,8 +10,8 @@ import GitHubStars from './GitHubStars.vue'
 const scrolled = ref(false)
 const route = useRoute()
 
-// The docs tabs from nav.ts, then the blog.
-const links = [...tabs.map((t) => ({ label: t.label, to: t.path })), { label: 'Blog', to: '/blog' }]
+// The docs tabs from nav.ts
+const links = tabs.map((t) => ({ label: t.label, to: t.path }))
 const mobileOpen = ref(false)
 
 function onScroll() {

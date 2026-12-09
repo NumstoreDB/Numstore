@@ -17,6 +17,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Shorthands for c standard types
  * ----------------------------------------------------------------------------
@@ -170,5 +174,9 @@ typedef uint8_t  wlh;     // WAL header
 #define F64_MIN  (-1.7976931348623157e+308)
 #define F128_MIN FLT128_MIN
 #define F256_MIN (-1.6113e+78913L)
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // STDTYPES_H

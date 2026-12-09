@@ -20,6 +20,10 @@
 #include "ns_stdtypes.h" // u32 ...etc
 #include "types/ns_kvt.h"
 #include "types/ns_types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 // pgno ...etc
 
 err_t struct_t_create (
@@ -49,5 +53,9 @@ err_t struct_t_random (
     t_size              max_tsize,
     error              *e
 );
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

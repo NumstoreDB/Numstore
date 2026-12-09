@@ -26,6 +26,10 @@
 #include "os/ns_os.h"
 #include "txn_table/ns_txn.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct lockt
 {
   struct i_os       os;         // The OS every gr_lock in the table is built on
@@ -47,7 +51,7 @@ void lockt_destroy (struct lockt *t);
 HEADER_FUNC struct lockt *
 lockt_create (struct i_mem mem, struct i_os os, error *e)
 {
-  struct lockt *lt = mem.table->malloc (mem.self, 1, sizeof *lt, e);
+  struct lockt *lt = (struct lockt *)mem.table->malloc (mem.self, 1, sizeof *lt, e);
   if (lt == NULL) {
     return NULL;
   }
@@ -81,5 +85,9 @@ err_t lockt_lock (
 );
 void lockt_unlock (struct lockt *t, struct lt_lock lock, enum lock_mode mode);
 void lockt_unlock_tx (struct lockt *t, struct txn *tx);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // LOCK_TABLE_H

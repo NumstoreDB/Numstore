@@ -25,6 +25,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: WAL Records
  ******************************************************************************/
@@ -43,6 +47,27 @@ enum wal_clr_type
   WCLR_DUMMY    = 3,
 };
 
+struct physical_read_update
+{
+  pgno pg;
+  u8   undo[NS_PAGE_SIZE];
+  u8   redo[NS_PAGE_SIZE];
+};
+
+struct fsm_update
+{
+  pgno   pg;
+  p_size bit;
+  u8     undo;
+  u8     redo;
+};
+
+struct file_ext
+{
+  pgno undo;
+  pgno redo;
+};
+
 struct wal_update_read
 {
   wlh  type;
@@ -50,27 +75,19 @@ struct wal_update_read
   lsn  prev; // Previous lsn
 
   union {
-    struct physical_read_update
-    {
-      pgno pg;
-      u8   undo[NS_PAGE_SIZE];
-      u8   redo[NS_PAGE_SIZE];
-    } phys;
+    struct physical_read_update phys;
 
-    struct fsm_update
-    {
-      pgno   pg;
-      p_size bit;
-      u8     undo;
-      u8     redo;
-    } fsm;
+    struct fsm_update           fsm;
 
-    struct file_ext
-    {
-      pgno undo;
-      pgno redo;
-    } fext;
+    struct file_ext             fext;
   };
+};
+
+struct physical_write_update
+{
+  pgno pg;
+  u8  *undo;
+  u8  *redo;
 };
 
 struct wal_update_write
@@ -81,16 +98,11 @@ struct wal_update_write
   lsn                  prev;
 
   union {
-    struct physical_write_update
-    {
-      pgno pg;
-      u8  *undo;
-      u8  *redo;
-    } phys;
+    struct physical_write_update phys;
 
-    struct fsm_update fsm;
+    struct fsm_update            fsm;
 
-    struct file_ext   fext;
+    struct file_ext              fext;
   };
 };
 
@@ -111,6 +123,19 @@ struct wal_end
   lsn  prev;
 };
 
+struct physical_read_clr
+{
+  pgno pg;
+  u8   redo[NS_PAGE_SIZE];
+};
+
+struct fsm_clr
+{
+  pgno   pg;
+  p_size bit;
+  u8     redo;
+};
+
 struct wal_clr_read
 {
   wlh  type;
@@ -121,19 +146,16 @@ struct wal_clr_read
   lsn  undo_next;
 
   union {
-    struct physical_read_clr
-    {
-      pgno pg;
-      u8   redo[NS_PAGE_SIZE];
-    } phys;
+    struct physical_read_clr phys;
 
-    struct fsm_clr
-    {
-      pgno   pg;
-      p_size bit;
-      u8     redo;
-    } fsm;
+    struct fsm_clr           fsm;
   };
+};
+
+struct physical_write_clr
+{
+  pgno pg;
+  u8  *redo;
 };
 
 struct wal_clr_write
@@ -145,13 +167,9 @@ struct wal_clr_write
   lsn               undo_next;
 
   union {
-    struct physical_write_clr
-    {
-      pgno pg;
-      u8  *redo;
-    } phys;
+    struct physical_write_clr phys;
 
-    struct fsm_clr fsm;
+    struct fsm_clr            fsm;
   };
 };
 
@@ -347,5 +365,9 @@ wup_fsm (pgno fsmpg, struct txn *tx, p_size bit, u8 undo, u8 redo)
       },
   };
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -25,6 +25,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc;
 struct builder;
 struct type;
@@ -49,27 +53,33 @@ struct type;
  *        struct { f a.a, g a.a, h a.b } is a struct { f u32, g u32, h f32 }
  ******************************************************************************/
 
+enum type_ref_t
+{
+  TR_TAKE,
+  TR_STRUCT,
+};
+
+struct take_tr
+{
+  struct string        vname;
+  struct type_accessor ta;
+};
+
+struct struct_tr
+{
+  u16              len;
+  struct string   *keys;
+  struct type_ref *types;
+};
+
 struct type_ref
 {
-  enum type_ref_t
-  {
-    TR_TAKE,
-    TR_STRUCT,
-  } type;
+  enum type_ref_t type;
 
   union {
-    struct take_tr
-    {
-      struct string        vname;
-      struct type_accessor ta;
-    } tk;
+    struct take_tr   tk;
 
-    struct struct_tr
-    {
-      u16              len;
-      struct string   *keys;
-      struct type_ref *types;
-    } st;
+    struct struct_tr st;
   };
 };
 
@@ -144,5 +154,9 @@ struct kvt_ref_list_builder kvrlb_create (struct builder *b);
 err_t kvrlb_accept_key (struct kvt_ref_list_builder *ub, struct string key, error *e);
 err_t kvrlb_accept_type (struct kvt_ref_list_builder *ub, struct type_ref t, error *e);
 err_t kvrlb_build (struct kvt_ref_list *dest, struct kvt_ref_list_builder *ub, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -11,16 +11,13 @@ declare module 'virtual:content' {
   import type { Component } from 'vue'
 
   export interface Page {
-    file: string // relative to docs/, e.g. 'howto/read_in_chunks.md'
+    file: string // relative to docs/, e.g. 'query-language.md'
     path: string // site route
     title: string // the first level 1 heading
-    date: string | null // YYYY-MM-DD for blog posts, null for docs
-    excerpt: string // the first paragraph as plain text
     load: () => Promise<{ default: Component }>
   }
 
   export const docs: Page[]
-  export const posts: Page[] // newest first
 }
 
 interface ImportMetaEnv {

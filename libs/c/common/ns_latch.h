@@ -21,6 +21,10 @@
 #include <stdatomic.h>
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Latch
  * ----------------------------------------------------------------------------
@@ -244,5 +248,9 @@ spx_unlock_x (sx_latch *l)
 {
   atomic_store_explicit (l, 0, memory_order_release);
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // CONCURRENCY_H

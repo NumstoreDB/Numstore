@@ -25,6 +25,10 @@
 #include "ns_stream.h"
 #include "pager/ns_pager.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 enum stride_phase
 {
   ACTIVE,
@@ -168,5 +172,9 @@ spgno ns_rope_dl_init (struct pager *p, struct txn *tx, page_initializer init, v
 
 // Derrived from dl_init
 spgno ns_rope_dl_init_from (struct pager *p, void *data, b_size dlen, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // NS_ROPE_ALGORITHMS_H

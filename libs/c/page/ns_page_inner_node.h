@@ -24,6 +24,10 @@
 #include <stdbool.h>
 #include <string.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Inner Node
  ******************************************************************************/
@@ -127,7 +131,7 @@ in_get_key (const page *in, const p_size idx)
   const p_size n = in_get_len (in);
   ASSERT (idx < n);
 
-  const u8    *base         = in_get_backwards_keys_imut (in);
+  const u8    *base         = (const u8 *)in_get_backwards_keys_imut (in);
   const p_size offset_elems = n - 1 - idx;
   const p_size offset_bytes = offset_elems * (p_size)sizeof (b_size);
 
@@ -204,7 +208,7 @@ in_get_leaf (const page *in, const p_size idx)
 
   pgno      leaf;
 
-  const u8 *head = in_get_leafs_imut (in);
+  const u8 *head = (const u8 *)in_get_leafs_imut (in);
   memcpy (&leaf, head + (idx * sizeof (pgno)), sizeof (leaf));
 
   return leaf;
@@ -294,7 +298,7 @@ in_set_key (page *in, const p_size idx, const b_size key)
   const p_size n = in_get_len (in);
   ASSERT (idx < n);
 
-  u8          *base         = in_get_backwards_keys_mut (in);
+  u8          *base         = (u8 *)in_get_backwards_keys_mut (in);
   const p_size offset_elems = n - 1 - idx;
   const p_size offset_bytes = offset_elems * (p_size)sizeof (b_size);
 
@@ -332,7 +336,7 @@ in_set_key_ignore_len (page *in, const p_size idx, const b_size key)
   DBG_ASSERT (inner_node, in);
   ASSERT (idx < IN_MAX_KEYS);
 
-  u8          *base         = in_get_backwards_keys_mut (in);
+  u8          *base         = (u8 *)in_get_backwards_keys_mut (in);
   const p_size offset_elems = IN_MAX_KEYS - 1 - idx;
   const p_size offset_bytes = offset_elems * (p_size)sizeof (b_size);
 
@@ -373,5 +377,9 @@ in_link (page *left, page *right)
     in_set_prev (right, lpg);
   }
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -180,8 +180,8 @@ parse_query_delete (struct parser *parser, struct query *dest, error *e)
   struct token *tok = parser_advance (parser);
 
   *dest             = (struct query){
-      .type   = QT_DELETE,
-      .delete = {
+      .type = QT_DELETE,
+      .del  = {
           .name =
               (struct string){
                   .data = (char *)tok->str.data,
@@ -630,8 +630,8 @@ TEST (compile_query)
     test_query_green_path (
         "delete if exists foo",
         (struct query){
-            .type   = QT_DELETE,
-            .delete = {
+            .type = QT_DELETE,
+            .del  = {
                 .name      = strfcstr ("foo"),
                 .if_exists = true,
             },
@@ -640,8 +640,8 @@ TEST (compile_query)
     test_query_green_path (
         "delete foo",
         (struct query){
-            .type   = QT_DELETE,
-            .delete = {
+            .type = QT_DELETE,
+            .del  = {
                 .name = strfcstr ("foo"),
             },
         }

@@ -12,7 +12,15 @@ add_subdirectory(c/nsdb)
 add_subdirectory(c/numstore)
 
 # Python
-add_subdirectory(python/pynumstore)
+if(BUILD_PYNUMSTORE_BINDINGS)
+    add_subdirectory(python/pynumstore)
+endif()
 
-# Java
-add_subdirectory(java/jnumstore/src/main/c)
+# Java - the JNI library needs the header that javac generates
+# (see libs/java/jnumstore/build.gradle)
+if(BUILD_JAVA_BINDINGS)
+    add_subdirectory(java/jnumstore/src/main/c)
+endif()
+
+# C++ wrappers over the C libraries
+add_subdirectory(cpp)

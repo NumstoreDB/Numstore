@@ -24,6 +24,10 @@
 #include <stdbool.h>
 #include <string.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Data List
  * ----------------------------------------------------------------------------
@@ -243,5 +247,9 @@ dl_dl_memmove_permissive (
 
   memmove ((u8 *)dl_get_data (dest) + didx, (u8 *)dl_get_data (src) + sidx, nbytes);
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

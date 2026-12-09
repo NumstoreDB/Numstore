@@ -31,6 +31,10 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Database structure
  * ----------------------------------------------------------------------------
@@ -126,9 +130,9 @@ struct pager
   struct txn_table    *tnxt;
 
   // Flags and concurrency
-  _Atomic int          flags;
-  _Atomic u32          clock;
-  _Atomic txid         next_tid;
+  _Atomic (int)        flags;
+  _Atomic (u32)        clock;
+  _Atomic (txid)       next_tid;
 
   // Properties
   latch                pgrnew_lock;
@@ -237,5 +241,9 @@ err_t pgr_write_lsn0 (struct pager *p, lsn lsn0, error *e);
 err_t pgr_write_lsn1 (struct pager *p, lsn lsn1, error *e);
 err_t pgr_write_next_lsn (struct pager *p, lsn l, error *e);
 err_t pgr_write_header (struct pager *p, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // PAGER_H

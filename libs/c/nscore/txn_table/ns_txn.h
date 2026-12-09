@@ -26,6 +26,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 enum tx_state
 {
   TX_RUNNING,
@@ -105,5 +109,9 @@ txn_haslock (struct txn *t, const struct lt_lock lock)
   latch_unlock (&t->l);
   return ret;
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

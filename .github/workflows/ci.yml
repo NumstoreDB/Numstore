@@ -64,6 +64,10 @@ jobs:
           cmake --version | head -1
           make --version | head -1
 
+      # numstore_jni needs the header that gradle (javac -h) generates
+      - name: Turn off the Java bindings
+        run: echo "NS_CMAKE_FLAGS=-DBUILD_JAVA_BINDINGS=OFF" >> "$GITHUB_ENV"
+
       - name: Debug build and unit tests
         run: |
           make debug

@@ -22,6 +22,10 @@
 #include "txn_table/ns_txn_table.h"
 #include "types/ns_variables.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 err_t ns_init_var_hash_map (struct pager *p, error *e);
 err_t ns_valid (struct pager *p, error *e);
 
@@ -76,5 +80,9 @@ err_t ns_var_update_by_var_root (
     b_size        nbytes,
     error        *e
 );
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -17,6 +17,10 @@
 
 #include "ns_stdtypes.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Bytes
  * ----------------------------------------------------------------------------
@@ -44,5 +48,9 @@ struct cbytes
   }
 
 #define bytes_null() (struct bytes){.head = NULL, .len = 0}
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

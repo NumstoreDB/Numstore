@@ -23,6 +23,10 @@
 #include "os/ns_os.h"
 #include "var/ns_var_algorithms.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The longest variable name the simulation generates (see
 // get_random_name_len in ns_operation_generator.c). Bounds strnlen on names; a
 // platform path limit is far too small.
@@ -110,5 +114,9 @@ err_t ns_db_validate (struct ns_db *db, error *e);
 // TODO - make these better
 err_t ns_db_visit_vars (struct ns_db *db, var_consumer cb, void *ctx, error *e);
 err_t ns_db_validate_all (struct ns_db *db, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

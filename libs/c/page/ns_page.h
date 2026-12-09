@@ -24,6 +24,10 @@
 
 #include <string.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Page Common
  ******************************************************************************/
@@ -161,8 +165,8 @@ HEADER_FUNC u32
 page_compute_checksum (const page *p)
 {
   DBG_ASSERT (page_base, p);
-  const void *data     = &p->raw[PG_HEDR_OFST];
-  u32         checksum = checksum_init ();
+  const u8 *data     = &p->raw[PG_HEDR_OFST];
+  u32       checksum = checksum_init ();
   checksum_execute (&checksum, data, PG_CKSM_DATA_LEN);
   return checksum;
 }
@@ -216,5 +220,9 @@ page_memcpy (page *dest, const struct bytes src)
 
 // Logging
 void i_log_page (int log_level, const page *p);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

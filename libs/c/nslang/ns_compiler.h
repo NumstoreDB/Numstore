@@ -23,6 +23,10 @@
 #include "types/ns_type_ref.h"
 #include "types/ns_types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Compiler
  * ----------------------------------------------------------------------------
@@ -36,7 +40,7 @@ err_t compile_type (struct type *dest, const char *text, struct arena_alloc *dal
 HEADER_FUNC struct type *
 compile_type_alloc (const char *text, struct arena_alloc *dalloc, error *e)
 {
-  struct type *ret = arena_malloc (dalloc, 1, sizeof *ret, e);
+  struct type *ret = (struct type *)arena_malloc (dalloc, 1, sizeof *ret, e);
   if (ret != NULL) {
     // TODO: return NULL when compile_type fails. Only tests call this, and
     // they read the failure from [e], so the half-built type comes back.
@@ -84,5 +88,9 @@ compile_and_validate_query (
   WRAP (compile_query (dest, text, dalloc, e));
   return validate_query (dest, e);
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // COMPILER_H

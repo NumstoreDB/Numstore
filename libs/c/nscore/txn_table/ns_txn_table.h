@@ -23,6 +23,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct txn_table
 {
   struct i_mem   mem;
@@ -69,5 +73,9 @@ bool txnt_get (struct txn **dest, struct txn_table *t, txid tid);
 void txnt_get_expect (struct txn **dest, struct txn_table *t, txid tid);
 void txnt_remove_txn (bool *exists, struct txn_table *t, const struct txn *tx);
 void txnt_remove_txn_expect (struct txn_table *t, const struct txn *unsafe_tx);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // TXN_TABLE_H

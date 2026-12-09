@@ -21,6 +21,10 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Linked List
  * ----------------------------------------------------------------------------
@@ -152,5 +156,9 @@ llnode_get_n (struct llnode *head, const u32 index)
 
 // Iterate over list
 #define LLIST_FOR_EACH(head, iter) for (llnode * (iter) = (head); iter; (iter) = (iter)->next)
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

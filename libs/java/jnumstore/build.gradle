@@ -48,21 +48,30 @@ tasks.named('compileJava', JavaCompile) {
     options.headerOutputDirectory.set(layout.buildDirectory.dir('generated/jni'))
 }
 
+// numstore_jni builds in its own cmake tree, so it does not touch the
+// developer's build/ folders. It needs only the C libraries.
+def cmakeDir = layout.buildDirectory.dir('cmake').get().asFile
+def jniHeaderDir = layout.buildDirectory.dir('generated/jni').get().asFile
+
 tasks.register('configureJni', Exec) {
-    onlyIf { !file("${repoRoot}/build/CMakeCache.txt").exists() }
+    onlyIf { !new File(cmakeDir, 'CMakeCache.txt').exists() }
     workingDir repoRoot
-    commandLine 'cmake', '-B', 'build', '-DNUMSTORE_BUILD_JAVA=ON'
+    commandLine 'cmake', '-S', '.', '-B', cmakeDir.absolutePath,
+        '-DBUILD_JAVA_BINDINGS=ON',
+        '-DBUILD_PYNUMSTORE_BINDINGS=OFF',
+        '-DBUILD_RUST_BINDINGS=OFF',
+        "-DNUMSTORE_JNI_HEADER_DIR=${jniHeaderDir.absolutePath}"
 }
 
 tasks.register('buildJni', Exec) {
     dependsOn 'compileJava', 'configureJni'
     workingDir repoRoot
-    commandLine 'cmake', '--build', 'build', '--target', 'numstore_jni'
+    commandLine 'cmake', '--build', cmakeDir.absolutePath, '--target', 'numstore_jni'
 }
 
 tasks.named('processResources', ProcessResources) {
     dependsOn 'buildJni'
-    from("${repoRoot}/build/lib") {
+    from(new File(cmakeDir, 'lib')) {
         include '*numstore_jni*.dylib', '*numstore_jni*.so', '*numstore_jni*.dll'
         into "META-INF/native/${detectPlatform()}"
     }

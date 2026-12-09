@@ -18,6 +18,10 @@
 #include "ns_stride.h"
 #include "types/ns_types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 enum ns_action_type
 {
   NSS_BEGIN_TXN,
@@ -156,5 +160,9 @@ struct operation *opg_rand_insert (struct rand_op_params, error *e);
 struct operation *opg_rand_remove (struct rand_op_params, error *e);
 struct operation *opg_rand_read (struct rand_op_params, error *e);
 struct operation *opg_rand_write (struct rand_op_params, error *e);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

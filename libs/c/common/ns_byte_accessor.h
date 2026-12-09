@@ -18,6 +18,10 @@
 #include "ns_stdtypes.h"
 #include "ns_stride.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Byte Accessor
  * ----------------------------------------------------------------------------
@@ -57,34 +61,44 @@
  * sub-accessors split a parent. Replace it with a nested-struct example.
  ******************************************************************************/
 
+enum ta_type
+{
+  TA_TAKE,
+  TA_SELECT,
+  TA_RANGE,
+};
+
+struct select_ba
+{
+  u32                   bofst;  // Offset in bytes
+  struct byte_accessor *sub_ba; // Next accessor
+};
+
+struct range_ba
+{
+  struct stride         stride; // Stride on src
+  struct byte_accessor *sub_ba; // For each stride, the next ba
+};
+
 struct byte_accessor
 {
-  enum ta_type
-  {
-    TA_TAKE,
-    TA_SELECT,
-    TA_RANGE,
-  } type;
+  enum ta_type type;
 
-  u32 src_size;  // total size this ba takes up on source
-  u32 dest_size; // total size this ba puts into dest
+  u32          src_size;  // total size this ba takes up on source
+  u32          dest_size; // total size this ba puts into dest
 
   union {
-    struct select_ba
-    {
-      u32                   bofst;  // Offset in bytes
-      struct byte_accessor *sub_ba; // Next accessor
-    } select;
+    struct select_ba select;
 
-    struct range_ba
-    {
-      struct stride         stride; // Stride on src
-      struct byte_accessor *sub_ba; // For each stride, the next ba
-    } range;
+    struct range_ba  range;
   };
 };
 
 u32 ba_memcpy_from (u8 *dest, const u8 *src, struct byte_accessor *acc);
 u32 ba_memcpy_to (u8 *dest, const u8 *src, struct byte_accessor *acc);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

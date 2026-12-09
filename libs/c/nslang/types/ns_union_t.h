@@ -23,6 +23,10 @@
 
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct arena_alloc;
 struct deserializer;
 struct kvt_list;
@@ -58,5 +62,9 @@ err_t union_t_random (
     error              *e
 );
 bool union_t_equal (const struct union_t *left, const struct union_t *right);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

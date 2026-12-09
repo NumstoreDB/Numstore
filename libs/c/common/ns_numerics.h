@@ -34,6 +34,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /******************************************************************************
  * SECTION: Random
  ******************************************************************************/
@@ -116,5 +120,9 @@ i32 py_mod_i32 (i32 num, i32 denom);
   while (0)
 
 float f16_to_f32 (u16 h);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // NUMERICS_H

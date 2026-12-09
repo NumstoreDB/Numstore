@@ -17,6 +17,7 @@
 
 #include <inttypes.h>
 #include <stdbool.h>
+
 #ifndef NDEBUG
 #  include "ns_arena_alloc.h" // struct arena_alloc
 #  include "ns_csx_assert.h"  // ASSERT
@@ -26,6 +27,10 @@
 #  include "ns_utils.h"       // FPREFIX_STR
 #  include "os/ns_malloc.h"   // struct i_mem, default_mem
 #  include "os/ns_os.h"       // struct i_os, system_os_create
+
+#  ifdef __cplusplus
+extern "C" {
+#  endif
 
 extern int test_ret;
 
@@ -69,8 +74,15 @@ void test_ctx_free (struct test_ctx *ctx);
 #  define TEST_NOOP(name) \
     MAYBE_UNUSED static void __disabled_test_body__##name (MAYBE_UNUSED struct test_ctx *ctx)
 
+// unit_tests.c calls __test__<name> with C linkage, also for tests in .cpp files
+#  ifdef __cplusplus
+#    define TEST_LINKAGE extern "C"
+#  else
+#    define TEST_LINKAGE
+#  endif
+
 #  define TEST_WRAPPER(name)                                   \
-    void __test__##name (void)                                 \
+    TEST_LINKAGE void __test__##name (void)                    \
     {                                                          \
       error            ___e = error_create ();                 \
       struct test_ctx *ctx  = test_ctx_create (&___e);         \
@@ -291,7 +303,12 @@ __test_mark_hit (const char *_pat)
     }                                                      \
     while (0)
 
+#  ifdef __cplusplus
+}
+#  endif
+
 #else
 #  define TEST_MARK(v)
 #endif
+
 #endif // TESTING_H
