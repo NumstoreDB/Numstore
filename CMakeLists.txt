@@ -22,6 +22,13 @@ if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
 endif()
 
+# MSVC uses its old preprocessor for C++ unless told otherwise (C11 already
+# turns on the new one). The old one breaks `, ##__VA_ARGS__` in TEST_CASE
+# (ns_testing.h), so C++ tests fail with "'_tc_prev': undeclared identifier".
+add_compile_options(
+    $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:MSVC>>:/Zc:preprocessor>
+)
+
 # C standard is 11 (it uses atomics)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
