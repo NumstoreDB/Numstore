@@ -22,4 +22,5 @@ if(BUILD_JAVA_BINDINGS)
 endif()
 
 # C++ wrappers over the C libraries
-add_subdirectory(cpp)
+add_subdirectory(cpp/core)
+add_subdirectory(cpp/numstore)

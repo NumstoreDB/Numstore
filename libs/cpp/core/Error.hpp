@@ -1,92 +1,154 @@
-/// Copyright 2026 Theo Lincke
-///
-/// Licensed under the Apache License, Version 2.0 (the "License");
-/// you may not use this file except in compliance with the License.
-/// You may obtain a copy of the License at
-///
-///     http://www.apache.org/licenses/LICENSE-2.0
-///
-/// Unless required by applicable law or agreed to in writing, software
-/// distributed under the License is distributed on an "AS IS" BASIS,
-/// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-/// See the License for the specific language governing permissions and
-/// limitations under the License.
-
 #pragma once
 
+#include "Platform.hpp"
 #include "ns_error.h"
 
-#include <expected>
 #include <string_view>
 
 namespace numstore {
 
 ////////////////////////////////////
-/// Error codes
-///
-/// The C err_code values, scoped. Every value is the C constant, so a
-/// static_cast between err_t and Errc is exact.
+/// Rust - like error as value
+/// like std::expected but c++11
 
-enum class Errc : err_t {
-  Success = SUCCESS,
-  Io = ERR_IO,
-  NoMemory = ERR_NOMEM,
-  ArithmeticOverflow = ERR_ARITH,
-  Corrupt = ERR_CORRUPT,
-  InvalidArgument = ERR_INVALID_ARGUMENT,
-  PageOutOfRange = ERR_PG_OUT_OF_RANGE,
-  Syntax = ERR_SYNTAX,
-  Interp = ERR_INTERP,
-  RptreePageStackOverflow = ERR_RPTREE_PAGE_STACK_OVERFLOW,
-  DuplicateVariable = ERR_DUPLICATE_VARIABLE,
-  VariableNotFound = ERR_VARIABLE_NE,
-  DuplicateCommit = ERR_DUPLICATE_COMMIT,
-  Unhandled = ERR_UNHANDLED,
-  TooManyFiles = ERR_TOO_MANY_FILES,
-  TooManyThreads = ERR_TOO_MANY_THREADS,
-#ifndef NDEBUG
-  Crashed = ERR_CRASHED,
-#endif
+template <class T, class E>
+class NODISCARD Result {
+  union {
+    T value;
+    E error;
+  };
+
+  bool isok;
+
+  /**
+   * If T == E, then Result(T t) and Result(E e) are the
+   * same. Make a little empty struct to make the
+   * constructors different
+   */
+  struct ETag
+  {};
+
+  struct RTag
+  {};
+
+  Result (ETag tag, E e) : error (std::move (e)), isok (false) {};
+  Result (RTag tag, T t) : value (std::move (t)), isok (true) {};
+
+ public:
+  Result (const Result &o) : isok (o.isok)
+  {
+    if (isok) {
+      new (&value) T (o.value);
+    } else {
+      new (&error) E (o.error);
+    }
+  }
+
+  Result (Result &&o) : isok (o.isok)
+  {
+    if (isok) {
+      new (&value) T (std::move (o.value));
+    } else {
+      new (&error) E (std::move (o.error));
+    }
+  }
+
+  ~Result ()
+  {
+    if (isok) {
+      value.~T ();
+    } else {
+      error.~E ();
+    }
+  }
+
+  static Result<T, E>
+  ok (T value)
+  {
+    return Result (RTag{}, value);
+  }
+
+  static Result<T, E>
+  err (E value)
+  {
+    return Result (ETag{}, value);
+  }
 };
 
-template <class T> using Result = std::expected<T, Errc>;
-
-// A C return code as a Result
-//
-//   Result<void> r = check (some_c_function (..., e.get ()));
-[[nodiscard]] inline Result<void> check(err_t ret) noexcept {
-  if (ret < SUCCESS) [[unlikely]] {
-    return std::unexpected(static_cast<Errc>(err_t_cast(ret)));
-  }
-  return {};
-}
-
 ////////////////////////////////////
-/// Error
-///
-/// Owns a C error. Pass get () to the C functions.
+/// C++ wrapper for error
 
-class Error {
-public:
-  Error() noexcept : e_(error_create()) {}
+class ErrorHandler {
+ public:
+  ErrorHandler () noexcept : e (error_create ())
+  {}
 
-  [[nodiscard]] error *get() noexcept { return &e_; }
-  [[nodiscard]] const error *get() const noexcept { return &e_; }
-
-  [[nodiscard]] bool ok() const noexcept { return e_.cause_code == SUCCESS; }
-  [[nodiscard]] Errc code() const noexcept {
-    return static_cast<Errc>(e_.cause_code);
-  }
-  [[nodiscard]] std::string_view message() const noexcept {
-    return {e_.cause_msg, e_.cmlen};
+  NODISCARD error *
+  get ()
+  {
+    return &e;
   }
 
-  void silence() noexcept { error_silence(&e_); }
-  void unsilence() noexcept { error_unsilence(&e_); }
-  void reset() noexcept { error_reset(&e_); }
+  NODISCARD bool
+  ok () const noexcept
+  {
+    return e.cause_code == SUCCESS;
+  }
 
-private:
-  error e_;
+  NODISCARD err_t
+  code () const noexcept
+  {
+    return e.cause_code;
+  }
+
+  [[nodiscard]] std::string_view
+  message () const noexcept
+  {
+    return {e.cause_msg, e.cmlen};
+  }
+
+  void
+  silence () noexcept
+  {
+    error_silence (&e);
+  }
+
+  void
+  unsilence () noexcept
+  {
+    error_unsilence (&e);
+  }
+
+  void
+  reset () noexcept
+  {
+    error_reset (&e);
+  }
+
+  // Helpers
+  Result<void *, err_t>
+  non_null (void *ptr)
+  {
+    if (ptr == nullptr) {
+      return Result<void *, err_t>::err (code ());
+    } else {
+      return Result<void *, err_t>::ok (ptr);
+    }
+  }
+
+  template <typename T, typename U = typename std::make_unsigned<T>::type>
+  Result<U, err_t>
+  check (T val)
+  {
+    static_assert (std::is_signed<T>::value, "T must be signed");
+    if (val < 0) {
+      return Result<U, err_t>::err (code ());
+    }
+    return Result<U, err_t>::ok (static_cast<U> (val));
+  }
+
+ private:
+  error e;
 };
 
 } // namespace numstore
