@@ -7,6 +7,9 @@ namespace numstore {
 
 class Memory {
  public:
+  Memory (const Memory &)            = delete;
+  Memory &operator= (const Memory &) = delete;
+
   Result<void *, err_t>
   malloc (u32 nelem, u32 size)
   {
@@ -28,6 +31,12 @@ class Memory {
     return error->non_null (ret);
   }
 
+  void
+  free (void *ptr)
+  {
+    mem.table->free (mem.self, ptr);
+  }
+
   struct i_mem
   get ()
   {
@@ -38,70 +47,71 @@ class Memory {
   Memory (ErrorHandler &error, struct i_mem mem) : error (&error), mem (mem)
   {}
 
- private:
   ErrorHandler *error;
   struct i_mem  mem;
 };
 
-class DefaultMemory : Memory {
+class DefaultMemory : public Memory {
  public:
-  DefaultMemory (ErrorHandler &error) : Memory (error, default_mem ())
+  explicit DefaultMemory (ErrorHandler &error) : Memory (error, default_mem ())
   {}
 };
 
-class FaultyMemory : Memory {
+class FaultyMemory : public Memory {
  public:
+  FaultyMemory (FaultyMemory &&o) : Memory (*o.error, o.mem), delegate (o.delegate)
+  {
+    o.mem.self = nullptr;
+  }
+
   ~FaultyMemory ()
   {
-    faulty_mem_free (faulty);
+    if (mem.self != nullptr) {
+      faulty_mem_free (mem);
+    }
   }
 
   static Result<FaultyMemory, err_t>
-  open (ErrorHandler &error)
-  {
-    return open (error, default_mem ());
-  }
-
-  static Result<FaultyMemory, err_t>
-  open (ErrorHandler &error, struct i_mem delegate)
+  open (ErrorHandler &error, Memory &delegate)
   {
     struct i_mem faulty;
-    err_t        ret = faulty_mem_create (delegate, 0.0, &faulty, error.get ());
+    err_t        ret = faulty_mem_create (delegate.get (), 0.0, &faulty, error.get ());
     if (ret < 0) {
       return Result<FaultyMemory, err_t>::err (ret);
-    } else {
-      return Result<FaultyMemory, err_t>::ok (FaultyMemory (error, faulty));
     }
+    return Result<FaultyMemory, err_t>::ok (FaultyMemory (error, delegate, faulty));
   }
 
   void
   set_fail (float fail_percent)
   {
-    faulty_mem_set_fail (faulty, fail_percent);
+    faulty_mem_set_fail (mem, fail_percent);
   }
 
   void
   fail_after (int count)
   {
-    faulty_mem_fail_after (faulty, count);
+    faulty_mem_fail_after (mem, count);
   }
 
   void
   reset ()
   {
-    faulty_mem_reset (faulty);
+    faulty_mem_reset (mem);
   }
 
-  void
-  mallocs ()
+  u32
+  num_mallocs ()
   {
-    faulty_mem_reset (faulty);
+    return faulty_num_mallocs (mem);
   }
 
  private:
-  FaultyMemory (ErrorHandler &error, struct i_mem mem) : Memory (error, mem), faulty (mem) {};
+  FaultyMemory (ErrorHandler &error, Memory &delegate, struct i_mem faulty)
+      : Memory (error, faulty), delegate (&delegate)
+  {}
 
-  struct i_mem faulty;
+  Memory *delegate;
 };
 
 } // namespace numstore

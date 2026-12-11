@@ -59,6 +59,9 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
             $<TARGET_PROPERTY:numstore_algorithms,SOURCES>
             $<TARGET_PROPERTY:numstore_nsdb,SOURCES>
             $<TARGET_PROPERTY:numstore,SOURCES>
+            $<TARGET_PROPERTY:numstore_core_cpp,SOURCES>
+            $<TARGET_PROPERTY:numstore_disk_pager_cpp,SOURCES>
+            $<TARGET_PROPERTY:numstore_disk_wal_cpp,SOURCES>
             $<TARGET_PROPERTY:numstore_cpp,SOURCES>
         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         COMMENT "Generating unit_tests.c"

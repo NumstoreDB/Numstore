@@ -1,9 +1,8 @@
-#include "core/Latch.hpp"
+#include "Latch.hpp"
 
 #include "ns_testing.h"
 
 #include <mutex>
-#include <shared_mutex>
 #include <thread>
 #include <vector>
 
@@ -23,7 +22,7 @@ TEST (cpp_latch_lock_guard)
   for (int t = 0; t < 4; ++t) {
     threads.emplace_back ([&] {
       for (int i = 0; i < 1000; ++i) {
-        std::lock_guard g (l);
+        std::lock_guard<Latch> g (l);
         value++;
       }
     });
@@ -37,9 +36,9 @@ TEST (cpp_latch_lock_guard)
 
 TEST (cpp_latch_try_lock)
 {
-  Latch            l;
+  Latch                   l;
 
-  std::unique_lock held (l);
+  std::unique_lock<Latch> held (l);
   test_fail_if (l.try_lock ());
 
   held.unlock ();
@@ -53,14 +52,16 @@ TEST (cpp_spx_latch_shared_and_exclusive)
 
   TEST_CASE ("readers share, a writer waits")
   {
-    std::shared_lock r1 (l);
-    std::shared_lock r2 (l);
+    l.lock_shared ();
+    l.lock_shared ();
     test_fail_if (l.try_lock ());
+    l.unlock_shared ();
+    l.unlock_shared ();
   }
 
   TEST_CASE ("a writer excludes readers")
   {
-    std::unique_lock w (l);
+    std::unique_lock<SpxLatch> w (l);
     test_fail_if (l.try_lock_shared ());
   }
 

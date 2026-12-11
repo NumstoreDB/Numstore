@@ -23,4 +23,6 @@ endif()
 
 # C++ wrappers over the C libraries
 add_subdirectory(cpp/core)
+add_subdirectory(cpp/disk_pager)
+add_subdirectory(cpp/disk_wal)
 add_subdirectory(cpp/numstore)

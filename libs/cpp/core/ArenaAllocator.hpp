@@ -2,20 +2,26 @@
 
 #include "Error.hpp"
 #include "ns_arena_alloc.h"
+#include "os/Memory.hpp"
 
 namespace numstore {
 
 class ArenaAllocator {
  public:
-  ArenaAllocator (ErrorHandler &error) : error (&error)
+  ArenaAllocator (ErrorHandler &error, Memory &mem) : error (&error), mem (&mem)
   {
-    arena_alloc_create_default (&alloc);
+    arena_alloc_create_default_with (&alloc, mem.get ());
   }
 
-  ArenaAllocator (struct arena_alloc_settings settings, ErrorHandler &error) : error (&error)
+  ArenaAllocator (ErrorHandler &error, Memory &mem, struct arena_alloc_settings settings)
+      : error (&error), mem (&mem)
   {
+    settings.mem = mem.get ();
     arena_alloc_create (&alloc, settings);
   }
+
+  ArenaAllocator (const ArenaAllocator &)            = delete;
+  ArenaAllocator &operator= (const ArenaAllocator &) = delete;
 
   ~ArenaAllocator ()
   {
@@ -30,22 +36,43 @@ class ArenaAllocator {
   }
 
   Result<void *, err_t>
-  copy (void *data, u32 size)
+  copy (const void *data, u32 size)
   {
     void *ret = arena_alloc_copy (&alloc, data, size, error->get ());
     return error->non_null (ret);
   }
 
+  void
+  free_all ()
+  {
+    arena_alloc_free_all (&alloc);
+  }
+
+  struct arena_alloc *
+  get ()
+  {
+    return &alloc;
+  }
+
  private:
   ErrorHandler      *error;
+  Memory            *mem;
   struct arena_alloc alloc;
 };
 
 class Builder {
  public:
-  Builder (struct arena_alloc *alloc, ErrorHandler &error) : error (&error)
+  Builder (ErrorHandler &error, ArenaAllocator &alloc) : error (&error), alloc (&alloc)
   {
-    builder_init (&builder, alloc);
+    builder_init (&builder, alloc.get ());
+  }
+
+  Builder (const Builder &)            = delete;
+  Builder &operator= (const Builder &) = delete;
+
+  ~Builder ()
+  {
+    builder_free (&builder);
   }
 
   Result<void *, err_t>
@@ -62,9 +89,16 @@ class Builder {
     return error->non_null (ret);
   }
 
+  struct builder *
+  get ()
+  {
+    return &builder;
+  }
+
  private:
-  ErrorHandler  *error;
-  struct builder builder;
+  ErrorHandler   *error;
+  ArenaAllocator *alloc;
+  struct builder  builder;
 };
 
 } // namespace numstore

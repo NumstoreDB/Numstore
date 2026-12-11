@@ -2,16 +2,23 @@
 
 #include "Error.hpp"
 #include "ns_slab_alloc.h"
+#include "os/Memory.hpp"
+
+#include <new>
+#include <utility>
 
 namespace numstore {
 
 template <class T>
 class SlabAllocator {
  public:
-  SlabAllocator (ErrorHandler *error, struct i_mem mem, u32 cap_per_slab)
+  SlabAllocator (ErrorHandler &error, Memory &mem, u32 cap_per_slab) : error (&error), mem (&mem)
   {
-    slab_alloc_init (&alloc, mem, sizeof (T), cap_per_slab);
+    slab_alloc_init (&alloc, mem.get (), sizeof (T), cap_per_slab);
   }
+
+  SlabAllocator (const SlabAllocator &)            = delete;
+  SlabAllocator &operator= (const SlabAllocator &) = delete;
 
   ~SlabAllocator ()
   {
@@ -35,8 +42,15 @@ class SlabAllocator {
     slab_alloc_free (&alloc, obj);
   }
 
+  struct slab_alloc *
+  get ()
+  {
+    return &alloc;
+  }
+
  private:
   ErrorHandler     *error;
+  Memory           *mem;
   struct slab_alloc alloc;
 };
 
