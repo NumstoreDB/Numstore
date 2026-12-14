@@ -1,7 +1,0 @@
-list(
-    APPEND NS_CORE_SRCS
-    ${CMAKE_CURRENT_SOURCE_DIR}/ns_posix.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/ns_posix_os.c
-)
-
-set(NS_CORE_SRCS ${NS_CORE_SRCS} PARENT_SCOPE)

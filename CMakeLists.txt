@@ -33,7 +33,7 @@ add_compile_options(
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-# libs/cpp wraps the C libraries (std::expected needs C++23)
+# The C++ sources wrap the C sources (std::expected needs C++23)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -65,17 +65,15 @@ if(BUILD_RUST_BINDINGS)
         NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:numstore>
     )
     add_dependencies(_cargo-build_numstore_rs numstore)
-
-    corrosion_set_env_vars(
-        nslang_rs
-        NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:numstore_core>
-    )
-    add_dependencies(_cargo-build_nslang_rs numstore_core)
 endif()
 
 #####################################################################
-### The numstore libraries
-add_subdirectory(libs)
+### The numstore library
+add_subdirectory(src)
+
+#####################################################################
+### Python and Java bindings (rust is set up above through corrosion)
+add_subdirectory(bindings)
 
 #####################################################################
 ### Any type of executable app

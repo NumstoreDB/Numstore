@@ -18,7 +18,7 @@ option(
 
 option(
     BUILD_RUST_BINDINGS
-    "Build the rust crates (numstore-rs, core-rs, nslang-rs) through corrosion"
+    "Build the rust crates (numstore-rs) through corrosion"
     OFF
 )
 

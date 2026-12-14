@@ -1,0 +1,15 @@
+list(
+    APPEND NS_SRCS
+    ${CMAKE_CURRENT_SOURCE_DIR}/kvt.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/query.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/sarray_t.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/struct_t.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/subtype.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/type_accessor.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/type_ref.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/types.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/union_t.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/variables.c
+)
+
+set(NS_SRCS ${NS_SRCS} PARENT_SCOPE)

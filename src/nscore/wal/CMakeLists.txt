@@ -1,0 +1,7 @@
+list(
+    APPEND NS_SRCS
+    ${CMAKE_CURRENT_SOURCE_DIR}/wal.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/wal_record.c
+)
+
+set(NS_SRCS ${NS_SRCS} PARENT_SCOPE)

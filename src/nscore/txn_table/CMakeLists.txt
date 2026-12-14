@@ -1,0 +1,7 @@
+list(
+    APPEND NS_SRCS
+    ${CMAKE_CURRENT_SOURCE_DIR}/txn.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/txn_table.c
+)
+
+set(NS_SRCS ${NS_SRCS} PARENT_SCOPE)

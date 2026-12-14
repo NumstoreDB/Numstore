@@ -1,0 +1,7 @@
+list(
+    APPEND NS_SRCS
+    ${CMAKE_CURRENT_SOURCE_DIR}/file_pager.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/FilePager.cpp
+)
+
+set(NS_SRCS ${NS_SRCS} PARENT_SCOPE)

@@ -1,0 +1,47 @@
+#include "numstore.h"
+
+#ifndef NDEBUG
+#  include "numstore/core/testing.h"
+#endif
+
+#ifndef NDEBUG
+
+TEST (0002_create_crash_close_delete)
+{
+  sb_size res;
+
+  // Clean re open database
+  test_assert_int_equal (ns_cleanup ("test"), 0);
+  nsdb_t *db = ns_open ("test");
+  test_assert (db != NULL);
+
+  // Create the variable
+  res = ns_execute (db, NULL, "create MkWMJ9a [8][9][3][3] i16");
+  test_assert_int_equal (res, 0);
+
+  // Crash, then re open
+  test_assert_int_equal (ns_crash (db), 0);
+  db = ns_open ("test");
+  test_assert (db != NULL);
+
+  // Cleanly close, then re open
+  test_assert_int_equal (ns_close (db), 0);
+  db = ns_open ("test");
+  test_assert (db != NULL);
+
+  // Delete the variable
+  //
+  // This Failed - it shouldnt
+  //        CAUSE:
+  //          The first log of fsm is a fsm update log. But the fsm page starts
+  //          uninitialized, therefore it needs one upfront physical log first
+  //          before it can be used - log a physical update log then continue on
+  //          with fsm specific logs
+  res = ns_execute (db, NULL, "delete MkWMJ9a");
+  test_assert_int_equal (res, 0);
+
+  // Close database
+  test_assert_int_equal (ns_close (db), 0);
+}
+
+#endif

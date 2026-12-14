@@ -1,17 +1,3 @@
-/// Copyright 2026 Theo Lincke
-///
-/// Licensed under the Apache License, Version 2.0 (the "License");
-/// you may not use this file except in compliance with the License.
-/// You may obtain a copy of the License at
-///
-///     http://www.apache.org/licenses/LICENSE-2.0
-///
-/// Unless required by applicable law or agreed to in writing, software
-/// distributed under the License is distributed on an "AS IS" BASIS,
-/// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-/// See the License for the specific language governing permissions and
-/// limitations under the License.
-
 /*
  * print_query.c
  *
@@ -21,11 +7,11 @@
  * Compiles the given query string and prints the compiled query to stdout.
  */
 
-#include "ns_arena_alloc.h"
-#include "ns_compiler.h"
-#include "ns_error.h"
-#include "ns_string.h"
-#include "types/ns_query.h"
+#include "numstore/core/arena_alloc.h"
+#include "numstore/core/error.h"
+#include "numstore/core/string.h"
+#include "numstore/nslang/compiler.h"
+#include "numstore/nslang/types/query.h"
 
 #include <stdio.h>
 #include <stdlib.h>

@@ -50,26 +50,12 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
         DEPENDS
             ${CMAKE_CURRENT_SOURCE_DIR}/gen_tests.py
             ${CMAKE_CURRENT_SOURCE_DIR}/unit_tests.c.in
-            $<TARGET_PROPERTY:numstore_core,SOURCES>
-            $<TARGET_PROPERTY:numstore_page,SOURCES>
-            $<TARGET_PROPERTY:numstore_nslang,SOURCES>
-            $<TARGET_PROPERTY:numstore_disk_pager,SOURCES>
-            $<TARGET_PROPERTY:numstore_disk_wal,SOURCES>
-            $<TARGET_PROPERTY:numstore_nscore,SOURCES>
-            $<TARGET_PROPERTY:numstore_algorithms,SOURCES>
-            $<TARGET_PROPERTY:numstore_nsdb,SOURCES>
             $<TARGET_PROPERTY:numstore,SOURCES>
-            $<TARGET_PROPERTY:numstore_core_cpp,SOURCES>
-            $<TARGET_PROPERTY:numstore_disk_pager_cpp,SOURCES>
-            $<TARGET_PROPERTY:numstore_disk_wal_cpp,SOURCES>
-            $<TARGET_PROPERTY:numstore_cpp,SOURCES>
         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         COMMENT "Generating unit_tests.c"
         VERBATIM
     )
 
     add_executable(unit_tests ${_unit_tests_c})
-    # numstore_cpp links to numstore, which links to all the others, so this is
-    # every library
-    target_link_libraries(unit_tests PRIVATE numstore_cpp)
+    target_link_libraries(unit_tests PRIVATE numstore)
 endif()

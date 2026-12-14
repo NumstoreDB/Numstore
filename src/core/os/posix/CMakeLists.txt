@@ -1,0 +1,7 @@
+list(
+    APPEND NS_SRCS
+    ${CMAKE_CURRENT_SOURCE_DIR}/posix.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/posix_os.c
+)
+
+set(NS_SRCS ${NS_SRCS} PARENT_SCOPE)

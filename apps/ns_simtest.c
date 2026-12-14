@@ -1,24 +1,10 @@
-/// Copyright 2026 Theo Lincke
-///
-/// Licensed under the Apache License, Version 2.0 (the "License");
-/// you may not use this file except in compliance with the License.
-/// You may obtain a copy of the License at
-///
-///     http://www.apache.org/licenses/LICENSE-2.0
-///
-/// Unless required by applicable law or agreed to in writing, software
-/// distributed under the License is distributed on an "AS IS" BASIS,
-/// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-/// See the License for the specific language governing permissions and
-/// limitations under the License.
-
-#include "ns_error.h"
-#include "ns_nsdb.h"
-#include "ns_platform.h"
-#include "os/ns_malloc.h"
-#include "os/ns_os.h"
-#include "tests/simulation/ns_numstore_simulation.h"
-#include "tests/simulation/ns_operation_generator.h"
+#include "numstore/core/error.h"
+#include "numstore/core/os/malloc.h"
+#include "numstore/core/os/os.h"
+#include "numstore/core/platform.h"
+#include "numstore/nsdb/nsdb.h"
+#include "numstore/numstore/tests/simulation/numstore_simulation.h"
+#include "numstore/numstore/tests/simulation/operation_generator.h"
 
 #include <ctype.h>
 #include <errno.h>

@@ -1,0 +1,3 @@
+list(APPEND NS_SRCS ${CMAKE_CURRENT_SOURCE_DIR}/dirty_page_table.c)
+
+set(NS_SRCS ${NS_SRCS} PARENT_SCOPE)

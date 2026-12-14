@@ -11,27 +11,27 @@ def gen_tests(template_path, output_path, platform):
     # TEST or LONG_TEST. \b keeps TEST from matching inside LONG_TEST
     pattern = re.compile(r"\b(LONG_)?TEST\s*\(\s*(\w+)\s*\)")
 
-    skip = [Path("../libs/c/core/os") / b for b in OS_BACKENDS if b != platform]
+    skip = [Path("../src/core/os") / b for b in OS_BACKENDS if b != platform]
 
     tests = []
-    for root in [
-        "../libs/c/core",
-        "../libs/c/page",
-        "../libs/c/nslang",
-        "../libs/c/disk_pager",
-        "../libs/c/disk_wal",
-        "../libs/c/nscore",
-        "../libs/c/algorithms",
-        "../libs/c/nsdb",
-        "../libs/c/numstore",
-        "../libs/cpp",
+    for root, glob in [
+        ("../src/core", "*.c"),
+        ("../src/page", "*.c"),
+        ("../src/nslang", "*.c"),
+        ("../src/disk_pager", "*.c"),
+        ("../src/disk_wal", "*.c"),
+        ("../src/nscore", "*.c"),
+        ("../src/algorithms", "*.c"),
+        ("../src/nsdb", "*.c"),
+        ("../src/numstore", "*.c"),
+        ("../src", "*.cpp"),
     ]:
         root = Path(root)
         if not root.exists():
             print(f"Error: Directory '{root}' does not exist.", file=sys.stderr)
             sys.exit(1)
         # C tests and the C++ wrapper tests (same TEST macro)
-        paths = sorted(list(root.rglob("*.c")) + list(root.rglob("*.cpp")))
+        paths = sorted(root.rglob(glob))
         for path in paths:
             if any(d in path.parents for d in skip):
                 continue
