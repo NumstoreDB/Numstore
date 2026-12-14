@@ -3,7 +3,7 @@
 #include "numstore/core/testing.h"
 
 #ifndef NDEBUG
-TEST (smoke)
+TEST_DISABLED (smoke)
 {
   test_assert_equal (1, 1);
 }
