@@ -896,7 +896,7 @@ sys_cond_wait (void *cond, void *mutex)
   }
 }
 
-static void
+static bool
 sys_cond_timed_wait (void *cond, void *mutex, u64 msec)
 {
   CONDITION_VARIABLE *c = cond;
@@ -914,14 +914,18 @@ sys_cond_timed_wait (void *cond, void *mutex, u64 msec)
   // INFINITE is 0xFFFFFFFF - clamp below it so a huge timeout stays finite
   const DWORD ms = msec >= INFINITE ? INFINITE - 1 : (DWORD)msec;
 
-  if (!SleepConditionVariableCS (c, m, ms)) {
-    const DWORD err = GetLastError ();
-    if (err != ERROR_TIMEOUT) {
-      char buf[WIN_ERR_BUF];
-      i_log_error ("cond_timed_wait: %s\n", win_strerror (err, buf, sizeof (buf)));
-      UNREACHABLE (); // LCOV_EXCL_LINE
-    }
+  if (SleepConditionVariableCS (c, m, ms)) {
+    return true;
   }
+
+  const DWORD err = GetLastError ();
+  if (err == ERROR_TIMEOUT) {
+    return false;
+  }
+
+  char buf[WIN_ERR_BUF];
+  i_log_error ("cond_timed_wait: %s\n", win_strerror (err, buf, sizeof (buf)));
+  UNREACHABLE (); // LCOV_EXCL_LINE
 }
 
 static void
