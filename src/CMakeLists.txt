@@ -1,9 +1,8 @@
 #####################################################################
 ### libnumstore
-### Every directory appends its C and C++ sources to NS_SRCS, and all
-### of them compile into the one library.
 set(NS_SRCS "")
 
+# Each of these Appends to NS_SRCS
 add_subdirectory(core)
 add_subdirectory(page)
 add_subdirectory(nslang)

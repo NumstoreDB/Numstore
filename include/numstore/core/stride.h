@@ -86,13 +86,17 @@ err_t stride_resolve (struct stride *dest, struct user_stride src, u64 arrlen, e
  * @brief Short Constructors for building user strides
  *----------------------------------------------------------------------------*/
 
-#define make_ustride(start_, stop_, step_, present_) \
-  ((struct user_stride){                             \
-      .start   = (start_),                           \
-      .stop    = (stop_),                            \
-      .step    = (step_),                            \
-      .present = (present_),                         \
-  })
+// A function, not a compound literal: this header is also compiled as C++
+HEADER_FUNC struct user_stride
+make_ustride (i64 start, i64 stop, i64 step, u32 present)
+{
+  struct user_stride ret;
+  ret.start   = start;
+  ret.step    = step;
+  ret.stop    = stop;
+  ret.present = present;
+  return ret;
+}
 
 // [:stop]
 HEADER_FUNC struct user_stride

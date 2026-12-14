@@ -4,13 +4,13 @@
 
 #if PLATFORM_POSIX
 
+#  include "numstore/core/atomic.h"
 #  include "numstore/core/error.h"
 #  include "numstore/core/os/malloc.h"
 #  include "numstore/core/slab_alloc.h"
 #  include "numstore/core/stdtypes.h"
 
 #  include <pthread.h>
-#  include <stdatomic.h>
 #  include <time.h>
 
 #  ifdef __cplusplus

@@ -242,11 +242,12 @@
 ////////////////////////////////////////////////////////////
 // SYSTEM INCLUDES
 
+#include "numstore/core/atomic.h"
+
 #include <complex.h>
 #include <inttypes.h>
 #include <limits.h>
 #include <stdarg.h>
-#include <stdatomic.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>

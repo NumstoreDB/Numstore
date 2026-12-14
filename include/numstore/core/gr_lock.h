@@ -1,9 +1,9 @@
 #pragma once
 
+#include "numstore/core/atomic.h"
 #include "numstore/core/error.h"
 #include "numstore/core/os/os.h"
 
-#include <stdatomic.h>
 #include <stdbool.h>
 
 #ifdef __cplusplus

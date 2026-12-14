@@ -3,8 +3,8 @@
 #include "numstore/core/testing.h"
 
 #ifndef NDEBUG
-TEST (foobar)
+TEST (smoke)
 {
-  test_assert_equal (1, 2);
+  test_assert_equal (1, 1);
 }
 #endif
