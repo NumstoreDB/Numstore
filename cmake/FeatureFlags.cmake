@@ -4,24 +4,8 @@ option(
     OFF
 )
 
-option(
-    BUILD_JAVA_BINDINGS
-    "Build numstore_jni for jnumstore - needs a JDK (skipped with a warning when there is none)"
-    OFF
-)
+# Apps and samples are for working on numstore itself, so a parent project
+# that pulls numstore in with add_subdirectory does not get them by default
+option(BUILD_APPS "Build the apps and unit tests in apps/" ${NS_TOP_LEVEL})
 
-option(
-    BUILD_PYNUMSTORE_BINDINGS
-    "Build the pynumstore python extension (only when scikit-build drives the build)"
-    OFF
-)
-
-option(
-    BUILD_RUST_BINDINGS
-    "Build the rust crates (numstore-rs) through corrosion"
-    OFF
-)
-
-option(BUILD_APPS "Build all apps in apps directory" ON)
-
-option(BUILD_SAMPLES "Build all apps in apps directory" ON)
+option(BUILD_SAMPLES "Build the C samples in samples/" ${NS_TOP_LEVEL})

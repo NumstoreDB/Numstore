@@ -1,5 +1,5 @@
 #############################################
-# A thin wrapper around cmake and the python build tools
+# A thin wrapper around cmake
 #
 # Don't use this for production builds - just
 # eliminates keystrokes while developing
@@ -25,9 +25,6 @@ build/debug/CMakeCache.txt:
 	cmake -S . -B build/debug \
 		-DCMAKE_BUILD_TYPE=Debug \
 		-DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
-		-DBUILD_JAVA_BINDINGS=ON \
-		-DBUILD_PYNUMSTORE_BINDINGS=ON \
-		-DBUILD_RUST_BINDINGS=ON \
 		$(NS_CMAKE_FLAGS)
 
 ############ Locking
@@ -73,22 +70,6 @@ release: build/release/CMakeCache.txt
 
 build/release/CMakeCache.txt:
 	cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release $(NS_CMAKE_FLAGS)
-
-
-############ Website
-# docs/website renders the Markdown in docs/ into the site.
-# website: dev server with live reload. website-build: static site in dist/.
-WEBSITE := docs/website
-
-.PHONY: website website-build
-website: $(WEBSITE)/node_modules/.package-lock.json
-	cd $(WEBSITE) && npm run dev
-
-website-build: $(WEBSITE)/node_modules/.package-lock.json
-	cd $(WEBSITE) && npm run build
-
-$(WEBSITE)/node_modules/.package-lock.json: $(WEBSITE)/package-lock.json
-	cd $(WEBSITE) && npm ci
 
 
 ############ Code Coverage
@@ -202,38 +183,6 @@ leaks-simtest: build/memcheck/bin/ns_simtest
 
 
 #############################################
-### pynumstore
-
-PKG_PY_SRCS     := $(shell find bindings/python/pynumstore -name '*.py' -o -name "*.pyi")
-PKG_NATIVE_SRCS := $(shell find . \( -name '*.c' -o -name '*.h' -o -name '*.cmake' -o -name 'CMakeLists.txt' \) -not -path '*build*')
-
-build/python/.installed: $(PKG_PY_SRCS) $(PKG_NATIVE_SRCS) pyproject.toml version.txt
-	python3 -m pip install '.[test]'
-	mkdir -p build/python
-	touch build/python/.installed
- 
-.PHONY: python-install
-python-install: build/python/.installed
- 
-.PHONY: python-reinstall
-python-reinstall:
-	rm -rf build/python build/wheel
-	$(MAKE) python-install
- 
-# The package is in bindings/python/pynumstore/src, so the tests import the installed one.
-.PHONY: test-python
-test-python: python-install
-	python3 -m pytest -ra --tb=short
- 
-.PHONY: wheel
-wheel:
-	python3 -m build --wheel . --outdir dist
- 
-.PHONY: sdist
-sdist:
-	python3 -m build --sdist . --outdir dist
-
-#############################################
 ### Housekeeping
 EXCLUDE :=
 EXCLUDE += -not -path '*/.git/*'
@@ -255,7 +204,6 @@ EXCLUDE += -not -path '*/.vscode/*'
 C_SRCS     := $(shell find . -name '*.c' $(EXCLUDE))
 H_SRCS     := $(shell find . -name '*.h' $(EXCLUDE))
 CMAKE_SRCS := $(shell find . \( -name '*.cmake' -o -name 'CMakeLists.txt' \) $(EXCLUDE))
-PY_SRCS    := $(shell find . -name '*.py' $(EXCLUDE))
 
 CLANG_FORMAT_CFG := .config/clang-format
 CLANG_TIDY_CFG   := .config/clang-tidy
@@ -264,15 +212,13 @@ CLANG_TIDY_CFG   := .config/clang-tidy
 format:
 	-clang-format --style=file:$(CLANG_FORMAT_CFG) -i $(C_SRCS) $(H_SRCS)
 	-gersemi -i --no-warn-about-unknown-commands $(CMAKE_SRCS)
-	-ruff format $(PY_SRCS)
-	-cargo fmt --all
 
 .PHONY: tidy
 tidy:
 	-clang-tidy -p build/debug --config-file=$(CLANG_TIDY_CFG) $(C_SRCS)
 
 .PHONY: clean 
-clean: clean-c clean-python
+clean: clean-c
 
 .PHONY: clean-common
 clean-common:
@@ -292,11 +238,3 @@ clean-c: clean-common
 	find . -type f -name '*.gcda' -delete
 	find . -type f -name '*.gcno' -delete
 	find . -type f -name '*.gcov' -delete
-
-.PHONY: clean-python
-clean-python: clean-common
-	rm -rf dist wheelhouse
-	find . -type d -name __pycache__   -prune -exec rm -rf {} +
-	find . -type d -name '*.egg-info'  -prune -exec rm -rf {} +
-	find . -type d -name .pytest_cache -prune -exec rm -rf {} +
-	find . -type d -name .ruff_cache   -prune -exec rm -rf {} +

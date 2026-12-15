@@ -6,8 +6,8 @@ Numstore
 Features:
 ---------
 - Numstore is a **Single File Database**
-- Numstore stores [**Variable Sized Arrays**](docs/why-numstore.md)
-- There are [7 things you can do inside a database:](docs/query-language.md)
+- Numstore stores [**Variable Sized Arrays**](https://docs.numstore.org/docs)
+- There are [7 things you can do inside a database:](https://docs.numstore.org/docs/query-language)
     1. `CREATE` a variable 
     2. `DELETE` a variable 
     3. `GET` a variable
@@ -15,48 +15,17 @@ Features:
     2. `WRITE` data in the middle of a variable's array
     3. `READ` data in the middle of a variable's array
     4. `REMOVE` data in the middle of a variable's array
-- Numstore is **ACID** with [transactions](docs/transactions-and-concurrency.md)
+- Numstore is **ACID** with [transactions](https://docs.numstore.org/docs/transactions-and-concurrency)
 - Numstore has **no dependencies**
-- Numstore has a simple [type system](docs/types.md)
-- Numstore has a [Moderate Controlled AI Usage Policy](docs/ai-usage-policy.md)
+- Numstore has a simple [type system](https://docs.numstore.org/docs/types)
+- Numstore has a [Moderate Controlled AI Usage Policy](https://docs.numstore.org/docs/ai-usage-policy)
 
-Getting Started in Python 
--------------------------
-Pynumstore is the easiest way to get started:
+Getting Started
+---------------
 
-### Python From PyPi
+> [pynumstore](https://github.com/NumstoreDB/pynumstore) is usually an easier
+> first start for non C developers.
 
-```sh
-pip install pynumstore
-```
-
-```python
-import numpy as np
-import pynumstore as ns
-
-with ns.Database("prices.db") as db:
-    db.execute("create prices f64")
-    db.write("insert prices 0 3", np.array([1.5, 2.25, 3.75]))
-
-    with db.begin() as tx:              # commits on success, rolls back on error
-        tx.write("insert prices 3 2", [4.0, 5.0])
-
-    print(db.read("read prices[0:]"))   # [1.5  2.25 3.75 4.   5.  ]
-    print(db.read("read prices[0::2]")) # [1.5  3.75 5.  ]
-```
-
-### Python From Source
-
-```sh
-git clone https://github.com/NumstoreDB/Numstore
-cd Numstore
-python3 -m venv .venv && . .venv/bin/activate # Optional
-pip install .
-python samples/sample1_basic.py
-```
-
-Getting Started in C
---------------------
 From the repository root:
 
 ```sh

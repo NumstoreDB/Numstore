@@ -11,13 +11,23 @@ string(
 )
 project(numstore VERSION ${NUMSTORE_CMAKE_VERSION} LANGUAGES C CXX)
 
+# True when numstore is built on its own, false when a parent project
+# (pynumstore, jnumstore) pulls it in with add_subdirectory. Settings that
+# change the whole build only apply when it is true. (PROJECT_IS_TOP_LEVEL
+# needs cmake 3.21)
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    set(NS_TOP_LEVEL ON)
+else()
+    set(NS_TOP_LEVEL OFF)
+endif()
+
 # Add some feature flags
 include(cmake/FeatureFlags.cmake)
 
 # Rust always links the release CRT (/defaultlib:msvcrt), even in debug builds.
 # A Debug C library built with /MDd references the debug CRT (_CrtDbgReport,
-# _invalid_parameter) and fails to link into the Rust test binary, so use the
-# release DLL CRT in every configuration.
+# _invalid_parameter) and fails to link into numstore-rs, so use the release
+# DLL CRT in every configuration.
 if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
 endif()
@@ -33,7 +43,7 @@ add_compile_options(
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-# The C++ sources wrap the C sources (std::expected needs C++23)
+# The C++ sources wrap the C sources
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -41,39 +51,21 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # For release remove all logs
 add_compile_definitions($<$<CONFIG:Release>:NLOG>)
 
-# I use this so often - probably should remove it for all
-# users - it generates compile_commands.json which is useful
-# for tools like clang-server
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-# Nice standard directory names
 include(GNUInstallDirs)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
-#####################################################################
-### Rust setup
-if(BUILD_RUST_BINDINGS)
-    include(cmake/Rust.cmake)
+if(NS_TOP_LEVEL)
+    # compile_commands.json for clangd and friends
+    set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-    # Add the library directory for numstore
-    # this is pulled in as an environment variable
-    # for many rust modules - see build.rs in rust crates
-    corrosion_set_env_vars(
-        numstore_rs
-        NUMSTORE_LIB_DIR=$<TARGET_FILE_DIR:numstore>
-    )
-    add_dependencies(_cargo-build_numstore_rs numstore)
+    # Nice standard directory names
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+    set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+    set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 endif()
 
 #####################################################################
 ### The numstore library
 add_subdirectory(src)
-
-#####################################################################
-### Python and Java bindings (rust is set up above through corrosion)
-add_subdirectory(bindings)
 
 #####################################################################
 ### Any type of executable app

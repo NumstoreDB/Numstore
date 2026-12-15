@@ -2,7 +2,6 @@
 build/
 dist/
 wheelhouse/
-target/
 *.egg-info/
 __pycache__/
 .pytest_cache/
@@ -49,12 +48,6 @@ vgcore.*
 gmon.out
 bb.out
 bb.out.*
-
-# Gradle cache and Eclipse project files (bindings/java)
-.gradle/
-.project
-.classpath
-.settings/
 
 # Editors and OS
 .DS_Store
